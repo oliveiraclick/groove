@@ -154,6 +154,34 @@ export class BookingService {
     }
 
     private static async getPlatformBookingsForArtist(artistId: string): Promise<EnrichedBooking[]> {
+        if (artistId === 'demo-artist-id' && !isSupabaseConfigured) {
+            const todayStr = new Date().toISOString().split('T')[0];
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            const yesterdayStr = yesterday.toISOString().split('T')[0];
+
+            return [
+                {
+                    id: 101, artistId: 'demo-artist-id', venueId: 'demo-venue-id', date: todayStr,
+                    venueName: 'Bar do Rock (Show de Hoje)', payment: 500, startTime: '21:00',
+                    endTime: '23:00', isManual: false, payoutStatus: 'pending',
+                    confirmation_pin: '1234', artist_checked_in: false,
+                },
+                {
+                    id: 102, artistId: 'demo-artist-id', venueId: 'another-demo-venue', date: todayStr,
+                    venueName: 'Pub Acústico (Segundo Show)', payment: 350, startTime: '18:00',
+                    endTime: '20:00', isManual: false, payoutStatus: 'pending',
+                    confirmation_pin: '5678', artist_checked_in: false,
+                },
+                {
+                    id: 103, artistId: 'demo-artist-id', venueId: 'demo-venue-id', date: yesterdayStr,
+                    venueName: 'Show de Ontem', payment: 450, startTime: '21:00',
+                    endTime: '23:00', isManual: false, payoutStatus: 'paid',
+                    confirmation_pin: '9012', artist_checked_in: true,
+                    check_in_time: yesterday.toISOString()
+                }
+            ];
+        }
         if (!isSupabaseConfigured) return [];
 
         const { data, error } = await supabase
@@ -281,6 +309,43 @@ export class BookingService {
                 endTime: gig.end_time,
                 isManual: true
             };
+        }
+
+        const numericId = Number(bookingId);
+        if ([101, 102, 103].includes(numericId) && !isSupabaseConfigured) {
+            const todayStr = new Date().toISOString().split('T')[0];
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            const yesterdayStr = yesterday.toISOString().split('T')[0];
+            const demoBookings: { [key: number]: EnrichedBooking } = {
+                101: {
+                    id: 101, artistId: 'demo-artist-id', venueId: 'demo-venue-id', date: todayStr,
+                    venueName: 'Bar do Rock (Show de Hoje)', payment: 500, startTime: '21:00',
+                    endTime: '23:00', isManual: false, payoutStatus: 'pending',
+                    confirmation_pin: '1234', artist_checked_in: false,
+                },
+                102: {
+                    id: 102, artistId: 'demo-artist-id', venueId: 'another-demo-venue', date: todayStr,
+                    venueName: 'Pub Acústico (Segundo Show)', payment: 350, startTime: '18:00',
+                    endTime: '20:00', isManual: false, payoutStatus: 'pending',
+                    confirmation_pin: '5678', artist_checked_in: false,
+                },
+                103: {
+                    id: 103, artistId: 'demo-artist-id', venueId: 'demo-venue-id', date: yesterdayStr,
+                    venueName: 'Show de Ontem', payment: 450, startTime: '21:00',
+                    endTime: '23:00', isManual: false, payoutStatus: 'paid',
+                    confirmation_pin: '9012', artist_checked_in: true,
+                    check_in_time: yesterday.toISOString()
+                }
+            };
+            const bookingData = demoBookings[numericId];
+            if (bookingData) {
+                const [artist, venue] = await Promise.all([
+                    ArtistService.getArtistById(bookingData.artistId),
+                    VenueService.getVenueById(bookingData.venueId!)
+                ]);
+                return { ...bookingData, artist, venue };
+            }
         }
 
         if (!isSupabaseConfigured) return null;

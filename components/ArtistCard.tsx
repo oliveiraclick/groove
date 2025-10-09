@@ -25,7 +25,7 @@ const ArtistCard: React.FC<ArtistCardProps> = ({ artist, onSelect }) => {
           </p>
 
           <div className="flex items-center justify-between text-xs text-gray-300 mt-1">
-              <span className="bg-black/40 text-pink-300 px-2 py-0.5 rounded-full font-semibold">{artist.genre.primary}</span>
+              <span className="bg-black/40 text-[#F3A43B] px-2 py-0.5 rounded-full font-semibold">{artist.genre.primary}</span>
               
               {artist.averageRating && artist.ratingCount && (
                 <div className="flex items-center gap-1">

@@ -64,7 +64,7 @@ const VenueList: React.FC = () => {
 
   return (
     <div>
-      <h2 className="text-4xl font-bold bg-gradient-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent mb-6">Locais Parceiros</h2>
+      <h2 className="text-4xl font-bold bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] bg-clip-text text-transparent mb-6">Locais Parceiros</h2>
       
       <div className="mb-8">
         <input
@@ -72,13 +72,13 @@ const VenueList: React.FC = () => {
           placeholder="Buscar por nome ou endereço do local..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full bg-gray-800 border border-gray-700 rounded-md py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-pink-500"
+          className="w-full bg-gray-800 border border-gray-700 rounded-md py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-[#C43E2E]"
         />
       </div>
 
       {isLoading ? (
         <div className="text-center py-12">
-          <i className="fas fa-spinner fa-spin text-4xl text-pink-500"></i>
+          <i className="fas fa-spinner fa-spin text-4xl text-[#C43E2E]"></i>
         </div>
       ) : (
         <>

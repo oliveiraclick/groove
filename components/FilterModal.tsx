@@ -82,7 +82,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, onApply, ini
                             placeholder="Buscar por nome..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 focus:ring-red-500"
+                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 focus:ring-[#C43E2E]"
                         />
                     </div>
                      <div>
@@ -93,7 +93,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, onApply, ini
                             placeholder="Buscar por cidade..."
                             value={cityTerm}
                             onChange={(e) => setCityTerm(e.target.value)}
-                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 focus:ring-red-500"
+                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 focus:ring-[#C43E2E]"
                         />
                     </div>
                     <div>
@@ -102,7 +102,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, onApply, ini
                             id="modal-genre"
                             value={selectedGenre}
                             onChange={(e) => setSelectedGenre(e.target.value)}
-                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 pr-10 text-white focus:outline-none focus:ring-2 focus:ring-red-500 appearance-none"
+                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 pr-10 text-white focus:outline-none focus:ring-2 focus:ring-[#C43E2E] appearance-none"
                         >
                             {genres.map(genre => (
                                 <option key={genre} value={genre}>{genre === 'Todos' ? 'Todos os Gêneros' : genre}</option>
@@ -117,7 +117,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, onApply, ini
                             value={selectedDate}
                             onChange={(e) => setSelectedDate(e.target.value)}
                             min={today}
-                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 focus:ring-red-500"
+                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 focus:ring-[#C43E2E]"
                          />
                     </div>
                     <div>
@@ -126,7 +126,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, onApply, ini
                             id="modal-sort"
                             value={sortOrder}
                             onChange={(e) => setSortOrder(e.target.value as SortOrder)}
-                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 pr-10 text-white focus:outline-none focus:ring-2 focus:ring-red-500 appearance-none"
+                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 pr-10 text-white focus:outline-none focus:ring-2 focus:ring-[#C43E2E] appearance-none"
                         >
                             <option value="default" disabled>Selecionar ordenação...</option>
                             <option value="name-asc">Nome (A-Z)</option>
@@ -147,7 +147,7 @@ const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, onApply, ini
                     </button>
                     <button
                         onClick={handleApply}
-                        className="w-1/2 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-md transition-colors"
+                        className="w-1/2 bg-[#C43E2E] hover:bg-[#a53426] text-white font-bold py-3 px-4 rounded-md transition-colors"
                     >
                         Aplicar Filtros
                     </button>

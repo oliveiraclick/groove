@@ -12,7 +12,7 @@ const BottomNavBar: React.FC = () => {
     }
 
     const baseClasses = "flex flex-col items-center justify-center text-xs gap-1 transition-colors duration-200 w-full py-1";
-    const activeClasses = "text-pink-400";
+    const activeClasses = "text-[#C43E2E]";
     const inactiveClasses = "text-gray-400 hover:text-white";
 
     const getLinkClass = ({ isActive }: { isActive: boolean }) => 

@@ -35,7 +35,7 @@ const AdminLoginPage: React.FC = () => {
                                 <img src={logoUrl} alt="Logo" className="h-10 w-auto" />
                             ) : (
                                 <>
-                                    <i className="fas fa-wave-square text-pink-500 text-4xl"></i>
+                                    <i className="fas fa-wave-square text-[#C43E2E] text-4xl"></i>
                                     <span className="text-3xl font-bold tracking-wider">Groove Music</span>
                                 </>
                             )}
@@ -54,7 +54,7 @@ const AdminLoginPage: React.FC = () => {
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="admin@example.com"
                             required
-                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 focus:ring-pink-500"
+                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 focus:ring-[#C43E2E]"
                         />
                     </div>
                     <div>
@@ -66,11 +66,11 @@ const AdminLoginPage: React.FC = () => {
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="********"
                             required
-                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 focus:ring-pink-500"
+                            className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 focus:ring-[#C43E2E]"
                         />
                     </div>
                     {error && <p className="text-red-500 text-sm text-center">{error}</p>}
-                    <button type="submit" className="w-full bg-pink-600 font-bold py-3 rounded-lg hover:bg-pink-700 transition-colors">
+                    <button type="submit" className="w-full bg-[#C43E2E] font-bold py-3 rounded-lg hover:bg-[#a53426] transition-colors">
                         Entrar
                     </button>
                 </form>

@@ -60,7 +60,7 @@ const AdminDashboardPage: React.FC = () => {
         fetchData();
     }, []);
 
-    if (isLoading) return <div className="flex items-center justify-center h-full"><i className="fas fa-spinner fa-spin text-4xl text-pink-500"></i></div>;
+    if (isLoading) return <div className="flex items-center justify-center h-full"><i className="fas fa-spinner fa-spin text-4xl text-[#C43E2E]"></i></div>;
 
     return (
         <div>
@@ -82,7 +82,7 @@ const AdminDashboardPage: React.FC = () => {
                             <YAxis stroke="#9CA3AF" />
                             <Tooltip contentStyle={{ backgroundColor: '#1F2937', border: '1px solid #4B5563' }} />
                             <Legend />
-                            <Bar dataKey="Receita" fill="#EC4899" />
+                            <Bar dataKey="Receita" fill="#C43E2E" />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -95,8 +95,8 @@ const AdminDashboardPage: React.FC = () => {
                            <YAxis stroke="#9CA3AF"/>
                            <Tooltip contentStyle={{ backgroundColor: '#1F2937', border: '1px solid #4B5563' }}/>
                            <Legend />
-                           <Line type="monotone" dataKey="Artistas" stroke="#EC4899" />
-                           <Line type="monotone" dataKey="Locais" stroke="#F97316" />
+                           <Line type="monotone" dataKey="Artistas" stroke="#C43E2E" />
+                           <Line type="monotone" dataKey="Locais" stroke="#F3A43B" />
                         </LineChart>
                     </ResponsiveContainer>
                 </div>
@@ -107,7 +107,7 @@ const AdminDashboardPage: React.FC = () => {
                     <h2 className="text-xl font-bold mb-4">Itens para Ação</h2>
                     <div className="space-y-4">
                         <div className="p-4 bg-gray-900/50 rounded-lg">
-                            <Link to="/admin/artists" className="flex justify-between items-center mb-2 hover:text-pink-400">
+                            <Link to="/admin/artists" className="flex justify-between items-center mb-2 hover:text-[#C43E2E]">
                                 <h3 className="font-semibold text-white">Artistas Pendentes</h3>
                                 <span className="text-sm font-bold">{stats.pendingArtists}</span>
                             </Link>
@@ -118,7 +118,7 @@ const AdminDashboardPage: React.FC = () => {
                             </div>
                         </div>
                          <div className="p-4 bg-gray-900/50 rounded-lg">
-                             <Link to="/admin/support" className="flex justify-between items-center mb-2 hover:text-pink-400">
+                             <Link to="/admin/support" className="flex justify-between items-center mb-2 hover:text-[#C43E2E]">
                                 <h3 className="font-semibold text-white">Tickets de Suporte Abertos</h3>
                                 <span className="text-sm font-bold">{openTickets.length}</span>
                             </Link>

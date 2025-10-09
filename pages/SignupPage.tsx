@@ -72,18 +72,18 @@ const SignupPage: React.FC = () => {
 
     if (needsConfirmation) {
         return (
-             <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center justify-center p-4">
+             <div className="min-h-screen bg-[#1A1A1A] text-white flex flex-col items-center justify-center p-4">
                 <div className="w-full max-w-md text-center">
                     <h2 className="text-2xl font-bold">Verifique seu E-mail</h2>
                     <p className="text-gray-400 mt-4">Enviamos um link de confirmação para {email}. Por favor, clique no link para ativar sua conta.</p>
-                    <Link to="/login" className="mt-6 inline-block text-pink-400 hover:underline">Voltar para o Login</Link>
+                    <Link to="/login" className="mt-6 inline-block text-[#C43E2E] hover:underline">Voltar para o Login</Link>
                 </div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center justify-center p-4">
+        <div className="min-h-screen bg-[#1A1A1A] text-white flex flex-col items-center justify-center p-4">
             <div className="w-full max-w-md">
                  <div className="text-center mb-8">
                     <h2 className="text-2xl font-bold">Crie sua Conta de Artista</h2>
@@ -113,7 +113,7 @@ const SignupPage: React.FC = () => {
                                             key={suggestion}
                                             // onMouseDown fires before onBlur, preventing the list from disappearing before selection
                                             onMouseDown={() => handleCitySelect(suggestion)}
-                                            className="px-4 py-2 cursor-pointer hover:bg-pink-600"
+                                            className="px-4 py-2 cursor-pointer hover:bg-[#C43E2E]"
                                         >
                                             {suggestion}
                                         </li>
@@ -130,12 +130,12 @@ const SignupPage: React.FC = () => {
                             Ao se cadastrar, você concorda com nossa <Link to="/privacy-policy" className="underline hover:text-gray-300">Política de Privacidade</Link> e com a coleta de dados conforme a LGPD.
                         </p>
 
-                        <button type="submit" disabled={isLoading} className="w-full bg-gradient-to-r from-pink-500 to-orange-500 text-white font-bold py-3 rounded-lg transition-shadow hover:shadow-[0_0_20px_rgba(236,72,153,0.7)] disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none disabled:cursor-wait">
+                        <button type="submit" disabled={isLoading} className="w-full bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] text-white font-bold py-3 rounded-lg transition-shadow hover:shadow-[0_0_20px_rgba(196,62,46,0.7)] disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none disabled:cursor-wait">
                             {isLoading ? 'Criando...' : 'Criar Conta'}
                         </button>
                     </form>
                     <div className="text-center mt-4 text-sm text-gray-400">
-                      <p>Já tem uma conta? <Link to="/login" className="text-pink-400 hover:underline">Faça login</Link></p>
+                      <p>Já tem uma conta? <Link to="/login" className="text-[#C43E2E] hover:underline">Faça login</Link></p>
                     </div>
                 </div>
             </div>

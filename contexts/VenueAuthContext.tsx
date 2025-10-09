@@ -180,7 +180,7 @@ export const VenueAuthProvider: React.FC<{ children: ReactNode }> = ({ children 
   if (isLoading) {
       return (
           <div className="min-h-screen bg-gray-900 flex items-center justify-center">
-            <i className="fas fa-spinner fa-spin text-4xl text-red-500"></i>
+            <i className="fas fa-spinner fa-spin text-4xl text-[#C43E2E]"></i>
           </div>
       );
   }

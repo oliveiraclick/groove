@@ -28,7 +28,7 @@ const AuthPromptModal: React.FC<AuthPromptModalProps> = ({ onClose, artistId, se
                         to="/venue-login"
                         state={{ from: fromPath }}
                         onClick={onClose}
-                        className="w-full bg-gradient-to-r from-pink-500 to-orange-500 text-white font-bold py-3 px-4 rounded-lg"
+                        className="w-full bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] text-white font-bold py-3 px-4 rounded-lg"
                     >
                         Fazer Login
                     </Link>

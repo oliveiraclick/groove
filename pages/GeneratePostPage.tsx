@@ -87,7 +87,7 @@ const GeneratePostPage: React.FC = () => {
             <label className="block text-sm font-medium text-gray-300 mb-2">Clima do Post</label>
             <input type="text" value={vibe} onChange={e => setVibe(e.target.value)} placeholder="Ex: animado e convidativo" required className="w-full bg-gray-900 border border-gray-700 rounded-md py-2 px-3" />
           </div>
-          <button type="submit" disabled={isLoading} className="w-full bg-gradient-to-r from-pink-500 to-orange-500 text-white font-bold py-3 rounded-lg disabled:opacity-50">
+          <button type="submit" disabled={isLoading} className="w-full bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] text-white font-bold py-3 rounded-lg disabled:opacity-50">
             {isLoading ? 'Gerando...' : 'Gerar Post'}
           </button>
         </form>

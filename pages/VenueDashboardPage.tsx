@@ -16,11 +16,11 @@ interface DashboardCardProps {
 
 const DashboardCard: React.FC<DashboardCardProps> = ({ to, icon, title, description, highlight = false }) => {
     const baseClasses = "group bg-gray-800 p-6 rounded-lg hover:bg-gray-700/80 transition-all duration-300 transform hover:-translate-y-1 flex flex-col";
-    const highlightClasses = "bg-gradient-to-br from-pink-600 to-orange-500 hover:from-pink-500 hover:to-orange-400";
+    const highlightClasses = "bg-gradient-to-br from-[#C43E2E] to-[#F3A43B] hover:from-[#d15344] hover:to-[#f5b157]";
 
     return (
         <Link to={to} className={`${baseClasses} ${highlight ? highlightClasses : ''}`}>
-            <div className={`text-3xl mb-4 ${highlight ? 'text-white' : 'text-pink-400'}`}>
+            <div className={`text-3xl mb-4 ${highlight ? 'text-white' : 'text-[#C43E2E]'}`}>
                 <i className={`fas ${icon}`}></i>
             </div>
             <h3 className={`font-bold text-lg ${highlight ? 'text-white' : 'text-white'}`}>{title}</h3>
@@ -44,14 +44,14 @@ const VenueDashboardPage: React.FC = () => {
     }, []);
 
     if (!currentVenue) {
-        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-pink-500"></i></div>;
+        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-[#C43E2E]"></i></div>;
     }
 
     return (
         <div>
             <div className="mb-8">
                 <h1 className="text-4xl font-bold">Painel do Contratante</h1>
-                <p className="text-gray-400 text-lg">Bem-vindo(a) de volta, <span className="text-pink-400 font-semibold">{currentVenue.name}</span>!</p>
+                <p className="text-gray-400 text-lg">Bem-vindo(a) de volta, <span className="text-[#C43E2E] font-semibold">{currentVenue.name}</span>!</p>
             </div>
             
             <ProfileCompletenessAlert completeness={currentVenue.profile_completeness} userType="venue" />

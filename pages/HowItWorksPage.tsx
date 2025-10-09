@@ -5,8 +5,8 @@ import FeatureDetailModal, { Feature } from '../components/FeatureDetailModal';
 
 const FeatureStep: React.FC<{ icon: string; title: string; children: React.ReactNode }> = ({ icon, title, children }) => (
     <div className="flex items-start gap-6">
-        <div className="flex-shrink-0 flex items-center justify-center w-16 h-16 bg-gray-800 rounded-full border-2 border-pink-500/50">
-            <i className={`fas ${icon} text-pink-400 text-3xl`}></i>
+        <div className="flex-shrink-0 flex items-center justify-center w-16 h-16 bg-gray-800 rounded-full border-2 border-[#C43E2E]/50">
+            <i className={`fas ${icon} text-[#C43E2E] text-3xl`}></i>
         </div>
         <div>
             <h3 className="text-xl font-bold text-white mb-2">{title}</h3>
@@ -17,7 +17,7 @@ const FeatureStep: React.FC<{ icon: string; title: string; children: React.React
 
 const BenefitPoint: React.FC<{ icon: string; title: string; children: React.ReactNode }> = ({ icon, title, children }) => (
     <div className="bg-gray-900/50 p-4 rounded-lg flex items-start gap-4 transition-colors hover:bg-gray-900">
-        <div className="flex-shrink-0 w-10 h-10 mt-1 flex items-center justify-center bg-gray-700 rounded-full text-green-400">
+        <div className="flex-shrink-0 w-10 h-10 mt-1 flex items-center justify-center bg-gray-700 rounded-full text-[#2EB67D]">
              <i className={`fas ${icon}`}></i>
         </div>
         <div>
@@ -132,13 +132,13 @@ const HowItWorksPage: React.FC = () => {
         )}
         <div className="max-w-4xl mx-auto space-y-20">
         <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent mb-4">A Ferramenta Essencial para a Cena Musical</h1>
+            <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] bg-clip-text text-transparent mb-4">A Ferramenta Essencial para a Cena Musical</h1>
             <p className="text-lg text-gray-400">Veja como transformamos paixão em profissão e eventos em experiências inesquecíveis.</p>
         </div>
 
         {/* For Artists */}
         <section className="bg-gray-800/50 p-8 rounded-lg shadow-lg">
-            <h2 className="text-3xl font-bold text-pink-400 mb-8 border-b-2 border-pink-500/30 pb-4 flex items-center gap-4">
+            <h2 className="text-3xl font-bold text-[#C43E2E] mb-8 border-b-2 border-[#C43E2E]/30 pb-4 flex items-center gap-4">
                 <i className="fas fa-microphone-alt"></i>
                 Para Artistas: Sua Carreira Decola Aqui
             </h2>
@@ -180,7 +180,7 @@ const HowItWorksPage: React.FC = () => {
             <div className="text-center">
                 <Link 
                     to="/signup" 
-                    className="px-8 py-4 bg-gradient-to-r from-pink-500 to-orange-500 text-white font-bold rounded-lg text-lg transition-transform transform hover:scale-105 btn-glow"
+                    className="px-8 py-4 bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] text-white font-bold rounded-lg text-lg transition-transform transform hover:scale-105 btn-glow"
                 >
                     Transforme sua Música em Carreira Agora
                 </Link>
@@ -189,7 +189,7 @@ const HowItWorksPage: React.FC = () => {
 
         {/* For Venues */}
         <section className="bg-gray-800/50 p-8 rounded-lg shadow-lg">
-            <h2 className="text-3xl font-bold text-orange-400 mb-8 border-b-2 border-orange-500/30 pb-4 flex items-center gap-4">
+            <h2 className="text-3xl font-bold text-[#F3A43B] mb-8 border-b-2 border-[#F3A43B]/30 pb-4 flex items-center gap-4">
                 <i className="fas fa-store"></i>
                 Para Contratantes: O Show Perfeito a um Clique
             </h2>
@@ -229,7 +229,7 @@ const HowItWorksPage: React.FC = () => {
             </div>
 
             <div className="text-center">
-                <Link to="/venue-signup" className="px-8 py-4 bg-gradient-to-r from-orange-500 to-yellow-500 text-white font-bold rounded-lg text-lg transition-transform transform hover:scale-105">
+                <Link to="/venue-signup" className="px-8 py-4 bg-gradient-to-r from-[#F3A43B] to-[#C43E2E] text-white font-bold rounded-lg text-lg transition-transform transform hover:scale-105 btn-glow">
                     Encontre o Artista Ideal para seu Evento
                 </Link>
             </div>

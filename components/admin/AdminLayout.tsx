@@ -14,7 +14,7 @@ const AdminLayout: React.FC = () => {
     };
 
     return (
-        <div className="relative min-h-screen bg-gray-900 text-white">
+        <div className="relative min-h-screen bg-[#1A1A1A] text-white">
             {/* Overlay for mobile when sidebar is open */}
             {isSidebarOpen && (
                 <div

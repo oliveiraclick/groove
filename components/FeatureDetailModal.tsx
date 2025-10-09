@@ -21,10 +21,10 @@ const FeatureDetailModal: React.FC<FeatureDetailModalProps> = ({ title, features
         <style>{`
           .feature-modal-content::-webkit-scrollbar { width: 6px; }
           .feature-modal-content::-webkit-scrollbar-track { background: #1f2937; }
-          .feature-modal-content::-webkit-scrollbar-thumb { background: #ec4899; border-radius: 3px; }
+          .feature-modal-content::-webkit-scrollbar-thumb { background: #C43E2E; border-radius: 3px; }
         `}</style>
         <div className="p-6 border-b border-gray-700 flex-shrink-0">
-          <h2 className="text-3xl font-bold text-center bg-gradient-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent">{title}</h2>
+          <h2 className="text-3xl font-bold text-center bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] bg-clip-text text-transparent">{title}</h2>
         </div>
         
         <div className="overflow-y-auto feature-modal-content px-8 pt-8 pb-4 space-y-16">
@@ -37,11 +37,11 @@ const FeatureDetailModal: React.FC<FeatureDetailModalProps> = ({ title, features
                 <span className="text-8xl font-black text-gray-700/50">{String(index + 1).padStart(2, '0')}</span>
               </div>
               <div className="md:w-1/2 flex-shrink-0 w-full flex items-center justify-center p-8 bg-gray-900/50 rounded-lg aspect-video">
-                {feature.icon && <i className={`fas ${feature.icon} text-8xl text-pink-400 opacity-50`}></i>}
+                {feature.icon && <i className={`fas ${feature.icon} text-8xl text-[#C43E2E] opacity-50`}></i>}
               </div>
               <div className="md:w-1/2">
                 <h3 className="text-2xl font-bold text-white mb-3 flex items-center gap-3">
-                  {feature.icon && <i className={`fas ${feature.icon} text-pink-400`}></i>}
+                  {feature.icon && <i className={`fas ${feature.icon} text-[#C43E2E]`}></i>}
                   {feature.title}
                 </h3>
                 <p className="text-gray-300 leading-relaxed">{feature.description}</p>
@@ -51,7 +51,7 @@ const FeatureDetailModal: React.FC<FeatureDetailModalProps> = ({ title, features
         </div>
         
         <div className="text-center mt-auto p-6 border-t border-gray-700 flex-shrink-0 bg-gray-800 rounded-b-lg">
-            <button onClick={onClose} className="bg-pink-600 px-8 py-2 rounded-lg font-semibold hover:bg-pink-700 transition-colors">
+            <button onClick={onClose} className="bg-[#C43E2E] px-8 py-2 rounded-lg font-semibold hover:bg-[#a53426] transition-colors">
                 Fechar
             </button>
         </div>

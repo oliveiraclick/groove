@@ -18,30 +18,30 @@ const GigCard: React.FC<{
     
     const getStatusInfo = (gig: EnrichedBooking) => {
         if (gig.isManual) {
-            return { text: 'Registrado', color: 'border-purple-500' };
+            return { text: 'Registrado', color: 'border-[#663D7A]' };
         }
         if (gig.payoutStatus === 'paid') {
-            return { text: 'Recebido', color: 'border-green-500' };
+            return { text: 'Recebido', color: 'border-[#2EB67D]' };
         }
 
         const isPast = new Date(gig.date) < new Date(new Date().toDateString());
 
         if (gig.artist_checked_in) {
-            return { text: 'Realizado (A Receber)', color: 'border-blue-500' };
+            return { text: 'Realizado (A Receber)', color: 'border-[#663D7A]' };
         }
         
         if (isPast) {
             return { text: 'Finalizado (Sem Check-in)', color: 'border-gray-500' };
         }
 
-        return { text: 'Agendado', color: 'border-yellow-500' };
+        return { text: 'Agendado', color: 'border-[#F3A43B]' };
     };
 
     const status = getStatusInfo(gig);
 
 
     return (
-        <div className={`p-4 bg-gray-800 rounded-lg border-l-4 transition-all duration-300 ${status.color} ${isSelected ? 'ring-2 ring-pink-500' : ''}`}>
+        <div className={`p-4 bg-gray-800 rounded-lg border-l-4 transition-all duration-300 ${status.color} ${isSelected ? 'ring-2 ring-[#C43E2E]' : ''}`}>
             <div className="flex flex-col sm:flex-row justify-between gap-4">
                 <div>
                     <p className="font-bold text-lg text-white">{gig.venueName}</p>
@@ -51,22 +51,22 @@ const GigCard: React.FC<{
                     {gig.startTime && <p className="text-xs text-gray-400">{gig.startTime} - {gig.endTime}</p>}
                 </div>
                 <div className="text-left sm:text-right">
-                    <p className="text-xl font-bold text-green-400">R$ {gig.payment.toFixed(2)}</p>
+                    <p className="text-xl font-bold text-[#2EB67D]">R$ {gig.payment.toFixed(2)}</p>
                     <p className={`text-sm font-semibold ${status.color.replace('border', 'text')}`}>{status.text}</p>
                 </div>
             </div>
              <div className="mt-4 pt-4 border-t border-gray-700 flex justify-end gap-2">
                 {gig.isManual ? (
                     <>
-                        <button onClick={() => onEdit(gig)} className="px-4 py-2 bg-gray-600 hover:bg-blue-600 text-white rounded-lg text-sm font-semibold transition-colors">
+                        <button onClick={() => onEdit(gig)} className="px-4 py-2 bg-gray-700 hover:bg-[#C43E2E] text-white rounded-lg text-sm font-semibold transition-colors">
                             Editar
                         </button>
-                        <button onClick={() => onDelete(gig)} className="px-4 py-2 bg-gray-600 hover:bg-red-700 text-white rounded-lg text-sm font-semibold transition-colors">
+                        <button onClick={() => onDelete(gig)} className="px-4 py-2 bg-gray-700 hover:bg-red-700 text-white rounded-lg text-sm font-semibold transition-colors">
                             Excluir
                         </button>
                     </>
                 ) : (
-                    <Link to={`/gig-hub/${gig.id}`} className="px-4 py-2 bg-gray-600 hover:bg-pink-600 text-white rounded-lg text-sm font-semibold transition-colors">
+                    <Link to={`/gig-hub/${gig.id}`} className="px-4 py-2 bg-gray-700 hover:bg-[#C43E2E] text-white rounded-lg text-sm font-semibold transition-colors">
                         Gerenciar Show
                     </Link>
                 )}
@@ -176,7 +176,7 @@ const EditCalendarPage: React.FC = () => {
     };
 
     if (isLoading) {
-        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-pink-500"></i></div>;
+        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-gray-400"></i></div>;
     }
 
     return (
@@ -193,7 +193,7 @@ const EditCalendarPage: React.FC = () => {
                 </div>
                 <button 
                     onClick={() => { setEditingGig(null); setIsModalOpen(true); }}
-                    className="px-4 py-2 bg-pink-600 rounded-lg font-semibold hover:bg-pink-700 transition-colors"
+                    className="px-4 py-2 bg-[#C43E2E] rounded-lg font-semibold hover:bg-red-700 transition-colors"
                 >
                     <i className="fas fa-plus mr-2"></i>
                     Adicionar Show Externo
@@ -210,8 +210,8 @@ const EditCalendarPage: React.FC = () => {
                             selectedDay={selectedDate}
                         />
                          <div className="mt-4 text-sm text-gray-400 p-2">
-                            <p><span className="inline-block w-3 h-3 rounded-full bg-pink-500/50 border border-pink-500 mr-2"></span> Datas Reservadas</p>
-                            <p><span className="inline-block w-3 h-3 rounded-full border-2 border-pink-500 mr-2"></span> Hoje</p>
+                            <p><span className="inline-block w-3 h-3 rounded-full bg-[#663D7A]/50 border border-[#663D7A] mr-2"></span> Datas Reservadas</p>
+                            <p><span className="inline-block w-3 h-3 rounded-full border-2 border-[#F3A43B] mr-2"></span> Hoje</p>
                         </div>
                     </div>
                 </div>
@@ -223,7 +223,7 @@ const EditCalendarPage: React.FC = () => {
                             title="Nenhum show na sua agenda"
                             message="Quando você aceitar propostas ou adicionar shows manualmente, eles aparecerão aqui."
                         >
-                             <Link to="/open-gigs" className="px-6 py-2 bg-gradient-to-r from-pink-500 to-orange-500 text-white font-bold rounded-lg">
+                             <Link to="/open-gigs" className="px-6 py-2 bg-gray-600 hover:bg-gray-500 text-white font-bold rounded-lg">
                                 Ver Oportunidades
                             </Link>
                         </EmptyState>

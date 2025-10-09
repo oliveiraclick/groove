@@ -104,7 +104,7 @@ const Header: React.FC = () => {
   const inactiveClasses = "text-gray-400 hover:text-white";
 
   const mobileNavButtonClasses = "block w-full text-left px-4 py-3 rounded-md text-base font-medium transition-colors duration-300";
-  const mobileActiveClasses = "bg-gradient-to-r from-pink-500 to-orange-500 text-white";
+  const mobileActiveClasses = "bg-gray-700 text-white";
   const mobileInactiveClasses = "text-gray-300 hover:bg-gray-700 hover:text-white";
 
   const isAuthenticated = isArtistAuthenticated || isVenueAuthenticated;
@@ -125,7 +125,7 @@ const Header: React.FC = () => {
               >
                 <i className="fas fa-comments text-lg"></i>
                 {unreadMessageCount > 0 && (
-                    <span className="absolute top-1 right-1 w-4 h-4 text-xs bg-red-500 rounded-full border-2 border-gray-800 flex items-center justify-center font-bold">{unreadMessageCount}</span>
+                    <span className="absolute top-1 right-1 w-4 h-4 text-xs bg-[#C43E2E] rounded-full border-2 border-gray-800 flex items-center justify-center font-bold">{unreadMessageCount}</span>
                 )}
               </Link>
              <button 
@@ -135,7 +135,7 @@ const Header: React.FC = () => {
               >
                 <i className="fas fa-bell text-lg"></i>
                 {unreadCount > 0 && (
-                  <span className="absolute top-1 right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-gray-800"></span>
+                  <span className="absolute top-1 right-1 w-3 h-3 bg-[#C43E2E] rounded-full border-2 border-gray-800"></span>
                 )}
             </button>
         </div>
@@ -145,7 +145,7 @@ const Header: React.FC = () => {
        return (
          <div className="flex items-center space-x-2">
             {commonButtons}
-            <Link to="/venue-dashboard" className="px-4 py-2.5 bg-gradient-to-r from-pink-500 to-orange-500 text-white rounded-lg text-sm font-semibold hover:shadow-[0_0_15px_rgba(236,72,153,0.7)] transition-shadow">
+            <Link to="/venue-dashboard" className="px-4 py-2.5 bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] text-white rounded-lg text-sm font-semibold transition-shadow hover:shadow-lg">
                 Meu Painel
             </Link>
             <button onClick={handleLogout} className="text-gray-300 hover:text-white transition-colors hidden sm:block" aria-label="Sair">
@@ -159,7 +159,7 @@ const Header: React.FC = () => {
          return (
              <div className="flex items-center space-x-2">
                 {commonButtons}
-                <Link to="/dashboard" className="px-4 py-2.5 bg-gradient-to-r from-pink-500 to-orange-500 text-white rounded-lg text-sm font-semibold hover:shadow-[0_0_15px_rgba(236,72,153,0.7)] transition-shadow">
+                <Link to="/dashboard" className="px-4 py-2.5 bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] text-white rounded-lg text-sm font-semibold transition-shadow hover:shadow-lg">
                     Meu Painel
                 </Link>
                 <button onClick={handleLogout} className="text-gray-300 hover:text-white transition-colors hidden sm:block" aria-label="Sair">
@@ -173,7 +173,7 @@ const Header: React.FC = () => {
         <div className="relative" ref={loginMenuRef}>
             <button 
                 onClick={() => setIsLoginMenuOpen(prev => !prev)}
-                className="px-4 py-2.5 bg-gradient-to-r from-pink-500 to-orange-500 text-white rounded-lg text-sm font-semibold hover:shadow-[0_0_15px_rgba(236,72,153,0.7)] transition-shadow flex items-center gap-2"
+                className="px-4 py-2.5 bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] text-white rounded-lg text-sm font-semibold transition-shadow hover:shadow-lg flex items-center gap-2"
             >
                 Entrar
                 <i className={`fas fa-chevron-down transition-transform duration-200 ${isLoginMenuOpen ? 'rotate-180' : ''}`}></i>
@@ -185,9 +185,9 @@ const Header: React.FC = () => {
                             <Link 
                                 to="/login" 
                                 onClick={() => setIsLoginMenuOpen(false)}
-                                className="block w-full text-left px-4 py-3 rounded-md text-gray-300 hover:bg-pink-600 hover:text-white transition-colors"
+                                className="block w-full text-left px-4 py-3 rounded-md text-gray-300 hover:bg-gray-700 hover:text-white transition-colors"
                             >
-                                <i className="fas fa-guitar w-6 mr-2"></i>
+                                <i className="fas fa-guitar w-6 mr-2 text-[#C43E2E]"></i>
                                 Sou Artista
                             </Link>
                         </li>
@@ -195,9 +195,9 @@ const Header: React.FC = () => {
                             <Link 
                                 to="/venue-login" 
                                 onClick={() => setIsLoginMenuOpen(false)}
-                                className="block w-full text-left px-4 py-3 rounded-md text-gray-300 hover:bg-pink-600 hover:text-white transition-colors"
+                                className="block w-full text-left px-4 py-3 rounded-md text-gray-300 hover:bg-gray-700 hover:text-white transition-colors"
                             >
-                                <i className="fas fa-store w-6 mr-2"></i>
+                                <i className="fas fa-store w-6 mr-2 text-[#F3A43B]"></i>
                                 Sou Contratante
                             </Link>
                         </li>
@@ -216,7 +216,7 @@ const Header: React.FC = () => {
             <img src={logoUrl} alt="Groove Music Logo" className="h-8 w-auto" />
           ) : (
             <>
-              <i className="fas fa-wave-square text-pink-500 text-2xl"></i>
+              <i className="fas fa-wave-square text-[#C43E2E] text-2xl"></i>
               <h1 className="text-xl font-bold tracking-wider">Groove Music</h1>
             </>
           )}
@@ -236,7 +236,7 @@ const Header: React.FC = () => {
               to="/artists"
               className={({ isActive }) => `${navButtonClasses} ${isActive ? activeClasses : inactiveClasses}`}
             >
-              Artistas
+              Lista de Artistas
             </NavLink>
             <NavLink
               to="/how-it-works"
@@ -288,7 +288,7 @@ const Header: React.FC = () => {
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={({ isActive }) => `${mobileNavButtonClasses} ${isActive ? mobileActiveClasses : mobileInactiveClasses}`}
                     >
-                    Artistas
+                    Lista de Artistas
                 </NavLink>
                 <NavLink
                     to="/how-it-works"

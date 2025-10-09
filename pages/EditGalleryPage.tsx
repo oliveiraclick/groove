@@ -13,7 +13,7 @@ const EditGalleryPage: React.FC = () => {
     const [isUploading, setIsUploading] = useState(false);
 
     if (!artist) {
-        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-pink-500"></i></div>;
+        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-gray-400"></i></div>;
     }
 
     const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -66,7 +66,7 @@ const EditGalleryPage: React.FC = () => {
                 <button 
                     onClick={() => fileInputRef.current?.click()} 
                     disabled={isUploading}
-                    className="px-6 py-2 bg-gradient-to-r from-pink-500 to-orange-500 text-white rounded-lg font-semibold hover:shadow-[0_0_15px_rgba(236,72,153,0.7)] disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none flex items-center justify-center gap-2"
+                    className="px-6 py-2 bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] hover:shadow-lg text-white rounded-lg font-semibold disabled:bg-gray-500 flex items-center justify-center gap-2"
                 >
                     {isUploading ? <><i className="fas fa-spinner fa-spin"></i>Enviando...</> : <><i className="fas fa-upload"></i>Adicionar Imagem</>}
                 </button>

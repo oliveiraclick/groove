@@ -46,7 +46,7 @@ const ResetPasswordPage: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gray-900 text-white flex items-center justify-center p-4">
+        <div className="min-h-screen bg-[#1A1A1A] text-white flex items-center justify-center p-4">
             <div className="w-full max-w-md">
                  <div className="text-center mb-8">
                     <h2 className="text-2xl font-bold">Redefinir Senha</h2>
@@ -62,7 +62,7 @@ const ResetPasswordPage: React.FC = () => {
                             <label className="block text-sm mb-2">Confirmar Nova Senha</label>
                             <input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} required className="w-full bg-gray-900 rounded-md py-2 px-3" />
                         </div>
-                        <button type="submit" disabled={isLoading} className="w-full bg-pink-600 font-bold py-3 rounded-lg disabled:opacity-50">
+                        <button type="submit" disabled={isLoading} className="w-full bg-[#C43E2E] font-bold py-3 rounded-lg disabled:opacity-50 hover:bg-[#a53426]">
                             {isLoading ? 'Salvando...' : 'Salvar Nova Senha'}
                         </button>
                     </form>

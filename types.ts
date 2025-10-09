@@ -227,7 +227,6 @@ export interface PublicRating {
 }
 
 export interface SpecialPrice {
-    id: number;
     artist_id: string;
     venue_id: string;
     plan_id: number;

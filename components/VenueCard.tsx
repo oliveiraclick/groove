@@ -18,7 +18,7 @@ const VenueCard: React.FC<VenueCardProps> = ({ venue, onSelect }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
         <div className="absolute bottom-0 left-0 p-4">
           <h3 className="font-bold text-white text-lg">{venue.name}</h3>
-          <p className="text-sm text-gray-300"><i className="fas fa-map-marker-alt text-pink-400 mr-2"></i>{venue.address}</p>
+          <p className="text-sm text-gray-300"><i className="fas fa-map-marker-alt text-[#C43E2E] mr-2"></i>{venue.address}</p>
         </div>
       </div>
       <div className="p-4">

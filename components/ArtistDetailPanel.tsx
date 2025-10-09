@@ -14,7 +14,7 @@ const TabButton: React.FC<{ label: string; isActive: boolean; onClick: () => voi
     <button
         onClick={onClick}
         className={`px-4 py-3 text-sm font-semibold transition-colors ${
-            isActive ? 'text-white border-b-2 border-pink-500' : 'text-gray-400 hover:text-white'
+            isActive ? 'text-white border-b-2 border-[#C43E2E]' : 'text-gray-400 hover:text-white'
         }`}
     >
         {label}
@@ -121,7 +121,7 @@ const ArtistDetailPanel: React.FC<{ artist: Artist; onClose: () => void; }> = ({
                 <button onClick={onClose} className="absolute top-4 right-4 text-white bg-black/40 rounded-full w-10 h-10 flex items-center justify-center text-2xl z-20 hover:bg-black/70 transition-colors">&times;</button>
                 <div className="absolute bottom-0 left-0 p-6 z-10">
                     <h1 className="text-4xl font-bold">{artist.name}</h1>
-                    <p className="text-pink-400 font-semibold">{artist.genre.primary}</p>
+                    <p className="text-[#C43E2E] font-semibold">{artist.genre.primary}</p>
                 </div>
             </header>
 
@@ -220,7 +220,7 @@ const ArtistDetailPanel: React.FC<{ artist: Artist; onClose: () => void; }> = ({
                             <button
                                 onClick={handleBooking}
                                 disabled={isBookingButtonDisabled}
-                                className="w-full bg-gradient-to-r from-pink-500 to-orange-500 text-white font-bold py-3 px-6 rounded-lg transition-shadow hover:shadow-[0_0_20px_rgba(236,72,153,0.7)] disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none disabled:cursor-not-allowed"
+                                className="w-full bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] text-white font-bold py-3 px-6 rounded-lg transition-shadow hover:shadow-[0_0_20px_rgba(196,62,46,0.7)] disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none disabled:cursor-not-allowed"
                             >
                                 Agendar Show
                             </button>

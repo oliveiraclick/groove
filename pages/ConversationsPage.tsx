@@ -30,7 +30,7 @@ const ConversationsPage: React.FC = () => {
     }, [currentUser]);
 
     if (isLoading) {
-        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-pink-500"></i></div>;
+        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-[#C43E2E]"></i></div>;
     }
 
     return (
@@ -51,7 +51,7 @@ const ConversationsPage: React.FC = () => {
                                 <p className="text-sm text-gray-400 truncate">{conv.lastMessage?.content}</p>
                             </div>
                             {conv.unreadCount > 0 && (
-                                <span className="bg-pink-600 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">{conv.unreadCount}</span>
+                                <span className="bg-[#C43E2E] text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">{conv.unreadCount}</span>
                             )}
                         </Link>
                     ))}

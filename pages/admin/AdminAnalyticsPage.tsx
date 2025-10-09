@@ -5,12 +5,12 @@ import { AnalyticsService, AnalyticsData } from '../../services/AnalyticsService
 
 const StatCard: React.FC<{ title: string; children: React.ReactNode; }> = ({ title, children }) => (
     <div className="bg-gray-800 p-6 rounded-lg">
-        <h3 className="text-lg font-bold text-pink-400 mb-4">{title}</h3>
+        <h3 className="text-lg font-bold text-[#C43E2E] mb-4">{title}</h3>
         {children}
     </div>
 );
 
-const COLORS = ['#EC4899', '#F97316', '#8B5CF6', '#10B981', '#3B82F6', '#F59E0B'];
+const COLORS = ['#C43E2E', '#F3A43B', '#663D7A', '#2EB67D', '#3B82F6', '#F59E0B'];
 
 const AdminAnalyticsPage: React.FC = () => {
     const [analyticsData, setAnalyticsData] = useState<AnalyticsData | null>(null);
@@ -27,7 +27,7 @@ const AdminAnalyticsPage: React.FC = () => {
     }, []);
 
     if (isLoading || !analyticsData) {
-        return <div className="flex items-center justify-center h-full"><i className="fas fa-spinner fa-spin text-4xl text-pink-500"></i></div>;
+        return <div className="flex items-center justify-center h-full"><i className="fas fa-spinner fa-spin text-4xl text-[#C43E2E]"></i></div>;
     }
 
     return (
@@ -43,8 +43,8 @@ const AdminAnalyticsPage: React.FC = () => {
                             <YAxis stroke="#9CA3AF" />
                             <Tooltip contentStyle={{ backgroundColor: '#1F2937', border: '1px solid #4B5563' }} />
                             <Legend />
-                            <Line type="monotone" dataKey="artists" name="Artistas" stroke="#EC4899" strokeWidth={2} />
-                            <Line type="monotone" dataKey="venues" name="Locais" stroke="#F97316" strokeWidth={2} />
+                            <Line type="monotone" dataKey="artists" name="Artistas" stroke="#C43E2E" strokeWidth={2} />
+                            <Line type="monotone" dataKey="venues" name="Locais" stroke="#F3A43B" strokeWidth={2} />
                         </LineChart>
                     </ResponsiveContainer>
                 </StatCard>
@@ -56,7 +56,7 @@ const AdminAnalyticsPage: React.FC = () => {
                            <YAxis stroke="#9CA3AF"/>
                            <Tooltip contentStyle={{ backgroundColor: '#1F2937', border: '1px solid #4B5563' }}/>
                            <Legend />
-                           <Bar dataKey="bookings" name="Shows" fill="#8B5CF6" />
+                           <Bar dataKey="bookings" name="Shows" fill="#663D7A" />
                         </BarChart>
                     </ResponsiveContainer>
                 </StatCard>
@@ -100,7 +100,6 @@ const AdminAnalyticsPage: React.FC = () => {
                                 dataKey="count"
                                 nameKey="genre"
                                 label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                                labelStyle={{ fontSize: '12px', fill: '#D1D5DB' }}
                             >
                                 {analyticsData.genreDistribution.map((entry, index) => (
                                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />

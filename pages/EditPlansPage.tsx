@@ -87,7 +87,7 @@ const EditPlansPage: React.FC = () => {
                     <button onClick={handleAddPlan} className="px-6 py-2 bg-gray-600 rounded-lg font-semibold hover:bg-gray-500 transition-colors">
                         Adicionar Pacote
                     </button>
-                    <button onClick={handleSave} disabled={isSaving} className="px-6 py-2 bg-gradient-to-r from-pink-500 to-orange-500 text-white rounded-lg font-semibold hover:shadow-[0_0_15px_rgba(236,72,153,0.7)] disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none flex items-center gap-2">
+                    <button onClick={handleSave} disabled={isSaving} className="px-6 py-2 bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] text-white rounded-lg font-semibold btn-glow disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none flex items-center gap-2">
                         {isSaving ? <><i className="fas fa-spinner fa-spin"></i>Salvando...</> : 'Salvar Pacotes'}
                     </button>
                 </div>
@@ -101,7 +101,7 @@ const EditPlansPage: React.FC = () => {
                                 type="text"
                                 value={plan.name}
                                 onChange={e => handlePlanChange(plan.id, 'name', e.target.value)}
-                                className="text-xl font-bold bg-transparent border-b-2 border-gray-700 focus:border-pink-500 focus:outline-none"
+                                className="text-xl font-bold bg-transparent border-b-2 border-gray-700 focus:border-[#C43E2E] focus:outline-none"
                             />
                             <button onClick={() => handleRemovePlan(plan.id)} className="text-gray-500 hover:text-red-500"><i className="fas fa-trash"></i></button>
                         </div>
@@ -149,7 +149,7 @@ const EditPlansPage: React.FC = () => {
                                             <button type="button" onClick={() => removeInclude(plan.id, index)} className="text-gray-500 hover:text-red-500"><i className="fas fa-minus-circle"></i></button>
                                         </div>
                                     ))}
-                                    <button type="button" onClick={() => addInclude(plan.id)} className="text-xs text-pink-400 hover:text-pink-300"><i className="fas fa-plus mr-1"></i>Adicionar item</button>
+                                    <button type="button" onClick={() => addInclude(plan.id)} className="text-xs text-[#C43E2E] hover:text-red-400"><i className="fas fa-plus mr-1"></i>Adicionar item</button>
                                 </div>
                             </div>
                         </div>
@@ -159,7 +159,7 @@ const EditPlansPage: React.FC = () => {
             
             <div className="mt-8 p-4 bg-gray-800/50 rounded-lg text-center">
                 <p className="text-gray-300">Não sabe como precificar seu show?</p>
-                <button onClick={() => setIsCalculatorOpen(true)} className="mt-2 font-semibold text-pink-400 hover:underline">
+                <button onClick={() => setIsCalculatorOpen(true)} className="mt-2 font-semibold text-[#C43E2E] hover:underline">
                     Use nossa Calculadora de Cachê
                 </button>
             </div>

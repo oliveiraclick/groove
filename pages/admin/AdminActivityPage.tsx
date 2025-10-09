@@ -22,7 +22,7 @@ const ActivityItem: React.FC<{ activity: Activity }> = ({ activity }) => {
         ARTIST_APPROVED: { icon: 'fa-user-check', color: 'text-green-400', text: <>{activity.details.artistName} <span className="text-gray-400">teve seu perfil aprovado.</span></> },
         NEW_VENUE: { icon: 'fa-store', color: 'text-purple-400', text: <>{activity.details.venueName} <span className="text-gray-400">cadastrou um novo local.</span></> },
         NEW_GIG_OFFER: { icon: 'fa-bullhorn', color: 'text-yellow-400', text: <>{activity.details.venueName} <span className="text-gray-400">publicou uma vaga para {activity.details.genre}.</span></> },
-        GIG_BOOKED: { icon: 'fa-calendar-check', color: 'text-red-400', text: <>{activity.details.artistName} <span className="text-gray-400">reservou um show no</span> {activity.details.venueName}.</> }
+        GIG_BOOKED: { icon: 'fa-calendar-check', color: 'text-[#C43E2E]', text: <>{activity.details.artistName} <span className="text-gray-400">reservou um show no</span> {activity.details.venueName}.</> }
     };
     const { icon, color, text } = config[activity.type];
 
@@ -54,7 +54,7 @@ const AdminActivityPage: React.FC = () => {
     }, []);
 
     if (isLoading) {
-         return <div className="flex items-center justify-center h-full"><i className="fas fa-spinner fa-spin text-4xl text-red-500"></i></div>;
+         return <div className="flex items-center justify-center h-full"><i className="fas fa-spinner fa-spin text-4xl text-[#C43E2E]"></i></div>;
     }
 
     return (

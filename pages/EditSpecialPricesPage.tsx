@@ -12,7 +12,7 @@ const EditSpecialPricesPage: React.FC = () => {
     const { artist } = useAuth();
     const { showToast } = useToast();
     const [venues, setVenues] = useState<Venue[]>([]);
-    const [specialPrices, setSpecialPrices] = useState<SpecialPrice[]>([]);
+    const [specialPrices, setSpecialPrices] = useState<Omit<SpecialPrice, 'id'>[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedVenue, setSelectedVenue] = useState<Venue | null>(null);
@@ -44,8 +44,7 @@ const EditSpecialPricesPage: React.FC = () => {
         } else {
             // Add new special price if a venue is selected
             if (selectedVenue) {
-                const newSpecialPrice: SpecialPrice = {
-                    id: Date.now(), // Temp ID
+                const newSpecialPrice: Omit<SpecialPrice, 'id'> = {
                     artist_id: artist!.id,
                     venue_id: venueId,
                     plan_id: planId,
@@ -148,7 +147,7 @@ const EditSpecialPricesPage: React.FC = () => {
                                 <div key={plan.id} className="grid grid-cols-3 items-center gap-4">
                                     <div>
                                         <p className="font-semibold">{plan.name}</p>
-                                        <p className="text-sm text-gray-400">Padrão: R$ {plan.price.toFixed(2)}</p>
+                                        <p className="text-sm text-gray-400">Padrão: R$ {plan.priceCompany.toFixed(2)}</p>
                                     </div>
                                     <div className="col-span-2">
                                         <input
@@ -189,7 +188,7 @@ const EditSpecialPricesPage: React.FC = () => {
                                     <div key={plan.id} className="grid grid-cols-3 items-center gap-4">
                                         <div>
                                             <p className="font-semibold">{plan.name}</p>
-                                            <p className="text-sm text-gray-400">Padrão: R$ {plan.price.toFixed(2)}</p>
+                                            <p className="text-sm text-gray-400">Padrão: R$ {plan.priceCompany.toFixed(2)}</p>
                                         </div>
                                         <div className="col-span-2">
                                             <input

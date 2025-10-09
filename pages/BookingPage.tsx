@@ -67,7 +67,7 @@ const BookingPage: React.FC = () => {
     };
     
     if (isLoading || !artist) {
-        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-pink-500"></i></div>;
+        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-[#C43E2E]"></i></div>;
     }
 
     const selectedPlan = artist.plans?.find(p => p.id === selectedPlanId);
@@ -89,7 +89,7 @@ const BookingPage: React.FC = () => {
                     </button>
                     <h1 className="text-3xl font-bold">Confirmar Reserva</h1>
                 </div>
-                <p className="text-lg text-gray-400 mb-8">Você está contratando <span className="font-bold text-pink-400">{artist.name}</span>.</p>
+                <p className="text-lg text-gray-400 mb-8">Você está contratando <span className="font-bold text-[#C43E2E]">{artist.name}</span>.</p>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-6">
@@ -124,7 +124,7 @@ const BookingPage: React.FC = () => {
                         <div className="mt-6 pt-6 border-t border-gray-700">
                             <div className="flex justify-between items-center text-2xl font-bold">
                                 <span>Total:</span>
-                                <span className="text-green-400">R$ {totalCost.toFixed(2).replace('.', ',')}</span>
+                                <span className="text-[#2EB67D]">R$ {totalCost.toFixed(2).replace('.', ',')}</span>
                             </div>
                         </div>
 
@@ -135,7 +135,7 @@ const BookingPage: React.FC = () => {
                                         type="checkbox" 
                                         checked={termsAccepted}
                                         onChange={() => setTermsAccepted(!termsAccepted)}
-                                        className="mt-1 flex-shrink-0 w-5 h-5 accent-pink-500 bg-gray-900 border-gray-600 rounded"
+                                        className="mt-1 flex-shrink-0 w-5 h-5 accent-[#C43E2E] bg-gray-900 border-gray-600 rounded"
                                     />
                                     <span className="text-xs text-gray-400">
                                         Li e concordo com os <Link to="/terms" target="_blank" className="underline hover:text-white">Termos de Serviço</Link>, e entendo que a Groove Music é uma plataforma de conexão e não se responsabiliza pela execução ou qualidade do show, que é de inteira responsabilidade do artista e do contratante.
@@ -145,7 +145,7 @@ const BookingPage: React.FC = () => {
                             <button
                                 onClick={handleConfirmBooking}
                                 disabled={!selectedPlanId || isBooking || !termsAccepted}
-                                className="w-full bg-gradient-to-r from-green-500 to-teal-500 text-white font-bold py-3 px-6 rounded-lg transition-shadow hover:shadow-[0_0_20px_rgba(16,185,129,0.7)] disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none disabled:cursor-not-allowed"
+                                className="w-full bg-[#2EB67D] text-white font-bold py-3 px-6 rounded-lg transition-shadow hover:shadow-[0_0_20px_rgba(46,182,125,0.7)] disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none disabled:cursor-not-allowed"
                             >
                                 {isBooking ? <><i className="fas fa-spinner fa-spin mr-2"></i>Aguarde...</> : 'Confirmar e Pagar'}
                             </button>

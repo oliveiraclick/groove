@@ -48,7 +48,7 @@ const EditRepertoirePage: React.FC = () => {
                         <p className="text-gray-400">Liste as músicas que você toca em seus shows.</p>
                     </div>
                 </div>
-                <button onClick={handleSave} disabled={isSaving} className="px-6 py-2 bg-gradient-to-r from-pink-500 to-orange-500 text-white rounded-lg font-semibold hover:shadow-[0_0_15px_rgba(236,72,153,0.7)] disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none flex items-center gap-2">
+                <button onClick={handleSave} disabled={isSaving} className="px-6 py-2 bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] text-white rounded-lg font-semibold btn-glow disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none flex items-center gap-2">
                     {isSaving ? <><i className="fas fa-spinner fa-spin"></i>Salvando...</> : 'Salvar Repertório'}
                 </button>
             </div>

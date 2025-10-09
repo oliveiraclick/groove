@@ -12,7 +12,7 @@ interface ArtistApprovalPanelProps {
 
 const Section: React.FC<{ title: string; icon: string; children: React.ReactNode }> = ({ title, icon, children }) => (
     <div className="bg-gray-900/50 p-4 rounded-lg">
-        <h3 className="font-bold text-lg text-pink-400 mb-3 border-b border-gray-700 pb-2 flex items-center gap-3">
+        <h3 className="font-bold text-lg text-[#C43E2E] mb-3 border-b border-gray-700 pb-2 flex items-center gap-3">
             <i className={`fas ${icon} w-5 text-center`}></i>
             {title}
         </h3>
@@ -93,7 +93,7 @@ const ArtistApprovalPanel: React.FC<ArtistApprovalPanelProps> = ({ artist, onClo
                     <button onClick={onBlock} className="px-4 py-2 bg-red-800 text-white rounded font-semibold hover:bg-red-700 transition-colors">
                         Bloquear Direto
                     </button>
-                    <button onClick={onApprove} className="px-6 py-2 bg-gradient-to-r from-pink-500 to-orange-500 text-white rounded-lg font-semibold hover:shadow-[0_0_15px_rgba(236,72,153,0.7)] transition-shadow">
+                    <button onClick={onApprove} className="px-6 py-2 bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] text-white rounded-lg font-semibold hover:shadow-[0_0_15px_rgba(196,62,46,0.7)] transition-shadow">
                         Aprovar Artista
                     </button>
                 </footer>

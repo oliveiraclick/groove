@@ -11,7 +11,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({ isOpen, setIsOpen }) => {
     const { adminLogout } = useAuth();
     
     const navLinkClass = "flex items-center gap-3 px-4 py-3 rounded-lg transition-colors";
-    const activeClass = "bg-pink-600 text-white";
+    const activeClass = "bg-[#C43E2E] text-white";
     const inactiveClass = "text-gray-400 hover:bg-gray-700 hover:text-white";
 
     const getNavLinkClass = ({ isActive }: { isActive: boolean }) => 

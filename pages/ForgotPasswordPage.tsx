@@ -55,7 +55,7 @@ const ForgotPasswordPage: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gray-900 text-white flex items-center justify-center p-4">
+        <div className="min-h-screen bg-[#1A1A1A] text-white flex items-center justify-center p-4">
             <div className="w-full max-w-md">
                  <div className="text-center mb-8">
                     <h2 className="text-2xl font-bold">Esqueceu sua Senha?</h2>
@@ -74,12 +74,12 @@ const ForgotPasswordPage: React.FC = () => {
                                 className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4"
                             />
                         </div>
-                        <button type="submit" disabled={isLoading} className="w-full bg-pink-600 font-bold py-3 rounded-lg disabled:opacity-50">
+                        <button type="submit" disabled={isLoading} className="w-full bg-[#C43E2E] font-bold py-3 rounded-lg disabled:opacity-50 hover:bg-[#a53426]">
                             {isLoading ? 'Enviando...' : 'Enviar Link'}
                         </button>
                     </form>
                     <div className="text-center mt-4 text-sm">
-                        <Link to="/login" className="text-pink-400 hover:underline">Voltar para o Login</Link>
+                        <Link to="/login" className="text-[#C43E2E] hover:underline">Voltar para o Login</Link>
                     </div>
                 </div>
             </div>

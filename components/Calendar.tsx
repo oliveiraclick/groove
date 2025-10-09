@@ -54,24 +54,24 @@ const Calendar: React.FC<CalendarProps> = ({ selectedDates, onDateSelect, booked
 
       let classes = 'w-10 h-10 flex items-center justify-center rounded-full transition-colors';
       if (isCurrentlySelected) {
-          classes += ' ring-2 ring-offset-2 ring-offset-gray-800 ring-pink-500';
+          classes += ' ring-2 ring-offset-2 ring-offset-gray-800 ring-[#C43E2E]';
       }
       
       if (!isCurrentMonth) {
         classes += ' text-gray-600';
       } else if (isBooked(date)) {
-        classes += ' bg-pink-500/50 border border-pink-500 text-white font-bold cursor-pointer';
+        classes += ' bg-[#663D7A]/50 border border-[#663D7A] text-white font-bold cursor-not-allowed';
       } else if (isSelected(date)) {
-        classes += ' bg-pink-500 text-white font-bold';
+        classes += ' bg-[#C43E2E] text-white font-bold';
       } else if (isPast) {
         classes += ' text-gray-600 cursor-not-allowed';
       } else {
         classes += ' hover:bg-gray-700 cursor-pointer';
-        if (isToday) classes += ' border-2 border-pink-500';
+        if (isToday) classes += ' border-2 border-[#F3A43B]';
       }
       
       cells.push(
-        <div key={day.toString()} className={classes} onClick={() => isCurrentMonth && !isPast && onDateSelect(date)}>
+        <div key={day.toString()} className={classes} onClick={() => isCurrentMonth && !isPast && !isBooked(date) && onDateSelect(date)}>
           {date.getDate()}
         </div>
       );

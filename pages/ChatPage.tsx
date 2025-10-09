@@ -73,7 +73,7 @@ const ChatPage: React.FC = () => {
     };
     
     if (!otherParty || !currentUser) {
-        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-pink-500"></i></div>;
+        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-[#C43E2E]"></i></div>;
     }
 
     return (
@@ -86,7 +86,7 @@ const ChatPage: React.FC = () => {
             <main className="flex-1 overflow-y-auto p-4 space-y-4">
                 {messages.map(msg => (
                     <div key={msg.id} className={`flex ${msg.sender_id === currentUser.authId ? 'justify-end' : 'justify-start'}`}>
-                        <div className={`max-w-xs lg:max-w-md p-3 rounded-lg ${msg.sender_id === currentUser.authId ? 'bg-pink-600' : 'bg-gray-700'}`}>
+                        <div className={`max-w-xs lg:max-w-md p-3 rounded-lg ${msg.sender_id === currentUser.authId ? 'bg-[#C43E2E]' : 'bg-gray-700'}`}>
                             <p className="text-sm">{msg.content}</p>
                             <p className="text-xs text-gray-400 text-right mt-1">{new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
                         </div>
@@ -103,7 +103,7 @@ const ChatPage: React.FC = () => {
                         placeholder="Digite sua mensagem..."
                         className="flex-1 bg-gray-900 rounded-full py-2 px-4 focus:outline-none"
                     />
-                    <button type="submit" className="bg-pink-600 rounded-full w-10 h-10 flex items-center justify-center"><i className="fas fa-paper-plane"></i></button>
+                    <button type="submit" className="bg-[#C43E2E] rounded-full w-10 h-10 flex items-center justify-center"><i className="fas fa-paper-plane"></i></button>
                 </form>
             </footer>
         </div>

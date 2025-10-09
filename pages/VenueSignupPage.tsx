@@ -63,7 +63,7 @@ const VenueSignupPage: React.FC = () => {
     };
     
     return (
-        <div className="min-h-screen bg-gray-900 text-white flex items-center justify-center p-4">
+        <div className="min-h-screen bg-[#1A1A1A] text-white flex items-center justify-center p-4">
             <div className="w-full max-w-md">
                 <div className="text-center mb-8">
                     <h2 className="text-2xl font-bold">Cadastro de Contratante</h2>
@@ -81,14 +81,14 @@ const VenueSignupPage: React.FC = () => {
                                 <button
                                     type="button"
                                     onClick={() => { setContractorType('company'); setDocument(''); }}
-                                    className={`w-1/2 py-2.5 text-sm font-semibold rounded-md transition-colors ${contractorType === 'company' ? 'bg-pink-600 text-white' : 'text-gray-400 hover:bg-gray-700'}`}
+                                    className={`w-1/2 py-2.5 text-sm font-semibold rounded-md transition-colors ${contractorType === 'company' ? 'bg-[#C43E2E] text-white' : 'text-gray-400 hover:bg-gray-700'}`}
                                 >
                                     Pessoa Jurídica (Empresa)
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => { setContractorType('individual'); setDocument(''); }}
-                                    className={`w-1/2 py-2.5 text-sm font-semibold rounded-md transition-colors ${contractorType === 'individual' ? 'bg-pink-600 text-white' : 'text-gray-400 hover:bg-gray-700'}`}
+                                    className={`w-1/2 py-2.5 text-sm font-semibold rounded-md transition-colors ${contractorType === 'individual' ? 'bg-[#C43E2E] text-white' : 'text-gray-400 hover:bg-gray-700'}`}
                                 >
                                     Pessoa Física (Particular)
                                 </button>
@@ -102,7 +102,7 @@ const VenueSignupPage: React.FC = () => {
                                 onChange={e => setDocument(e.target.value)}
                                 placeholder={contractorType === 'company' ? "CNPJ" : "CPF"}
                                 required
-                                className={`w-full bg-gray-900 border rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 ${documentError ? 'border-red-500 focus:ring-red-500' : 'border-gray-700 focus:ring-pink-500'}`}
+                                className={`w-full bg-gray-900 border rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 ${documentError ? 'border-red-500 focus:ring-red-500' : 'border-gray-700 focus:ring-[#C43E2E]'}`}
                             />
                             {documentError && <p className="text-red-400 text-xs mt-1">{documentError}</p>}
                         </div>
@@ -116,7 +116,7 @@ const VenueSignupPage: React.FC = () => {
                                     value={birthDate}
                                     onChange={e => setBirthDate(e.target.value)}
                                     required
-                                    className="w-full bg-gray-900 border rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 border-gray-700 focus:ring-pink-500"
+                                    className="w-full bg-gray-900 border rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 border-gray-700 focus:ring-[#C43E2E]"
                                 />
                             </div>
                         )}
@@ -143,7 +143,7 @@ const VenueSignupPage: React.FC = () => {
                                         value={responsibleBirthDate}
                                         onChange={e => setResponsibleBirthDate(e.target.value)}
                                         required
-                                        className="w-full bg-gray-900 border rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 border-gray-700 focus:ring-pink-500"
+                                        className="w-full bg-gray-900 border rounded-md py-2.5 px-4 text-white focus:outline-none focus:ring-2 border-gray-700 focus:ring-[#C43E2E]"
                                     />
                                 </div>
                             </>
@@ -157,12 +157,12 @@ const VenueSignupPage: React.FC = () => {
                             Ao se cadastrar, você concorda com nossa <Link to="/privacy-policy" className="underline hover:text-gray-300">Política de Privacidade</Link> e com a coleta de dados conforme a LGPD.
                         </p>
 
-                        <button type="submit" disabled={isLoading || !!documentError} className="w-full bg-gradient-to-r from-pink-500 to-orange-500 text-white font-bold py-3 rounded-lg transition-shadow hover:shadow-[0_0_20px_rgba(236,72,153,0.7)] disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none disabled:cursor-not-allowed">
+                        <button type="submit" disabled={isLoading || !!documentError} className="w-full bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] text-white font-bold py-3 rounded-lg transition-shadow hover:shadow-[0_0_20px_rgba(196,62,46,0.7)] disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none disabled:cursor-not-allowed">
                            {isLoading ? 'Cadastrando...' : 'Cadastrar'}
                         </button>
                     </form>
                     <p className="text-center mt-4 text-sm">
-                        Já tem conta? <Link to="/venue-login" className="text-pink-400">Faça login</Link>
+                        Já tem conta? <Link to="/venue-login" className="text-[#C43E2E]">Faça login</Link>
                     </p>
                 </div>
             </div>

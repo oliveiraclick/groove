@@ -20,9 +20,9 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSelected, onSelect, isSelec
     const displayPrice = isVenueAuthenticated ? `R$ ${price.toFixed(2).replace('.', ',')}` : 'R$ ****';
 
     const baseClasses = "bg-gray-900/50 p-4 rounded-lg border-2 transition-colors";
-    const selectedClasses = "border-pink-500 ring-2 ring-pink-500/50";
+    const selectedClasses = "border-[#C43E2E] ring-2 ring-[#C43E2E]/50";
     const unselectedClasses = "border-gray-700";
-    const selectableClasses = "cursor-pointer hover:border-pink-400";
+    const selectableClasses = "cursor-pointer hover:border-[#C43E2E]";
 
     return (
         <div 
@@ -35,7 +35,7 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSelected, onSelect, isSelec
                     <p className="text-sm text-gray-400">{plan.description}</p>
                 </div>
                 <div className="text-right flex-shrink-0 ml-4">
-                     <p className="font-bold text-lg text-green-400">{displayPrice}</p>
+                     <p className="font-bold text-lg text-[#2EB67D]">{displayPrice}</p>
                      {isVenueAuthenticated && contractorType && (
                          <p className="text-xs text-gray-500">
                             {contractorType === 'individual' ? 'P. Física' : 'P. Jurídica'}
@@ -48,7 +48,7 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSelected, onSelect, isSelec
                     <ul className="text-xs text-gray-300 space-y-1">
                         {plan.includes.map((item, i) => (
                             <li key={i} className="flex items-center gap-2">
-                                <i className="fas fa-check-circle text-green-500"></i>
+                                <i className="fas fa-check-circle text-[#2EB67D]"></i>
                                 {item}
                             </li>
                         ))}

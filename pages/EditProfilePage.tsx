@@ -32,7 +32,7 @@ const EditProfilePage: React.FC = () => {
     const [youtubeId, setYoutubeId] = useState('');
 
     if (!artist) {
-        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-pink-500"></i></div>;
+        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-gray-400"></i></div>;
     }
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -122,7 +122,7 @@ const EditProfilePage: React.FC = () => {
                         <button type="button" onClick={() => navigate('/dashboard')} className="px-6 py-2 bg-gray-600 rounded-lg font-semibold hover:bg-gray-500 transition-colors">
                             Cancelar
                         </button>
-                        <button type="submit" disabled={isSaving} className="px-6 py-2 bg-gradient-to-r from-pink-500 to-orange-500 text-white rounded-lg font-semibold hover:shadow-[0_0_15px_rgba(236,72,153,0.7)] disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none flex items-center gap-2">
+                        <button type="submit" disabled={isSaving} className="px-6 py-2 bg-gradient-to-r from-[#C43E2E] to-[#F3A43B] text-white rounded-lg font-semibold disabled:bg-gray-500 flex items-center gap-2 btn-glow">
                              {isSaving ? <><i className="fas fa-spinner fa-spin"></i>Salvando...</> : 'Salvar Alterações'}
                         </button>
                     </div>
@@ -132,7 +132,7 @@ const EditProfilePage: React.FC = () => {
                     <div className="bg-gray-800 p-6 rounded-lg">
                         <div className="flex items-center gap-3 mb-4">
                             <h2 className="text-xl font-bold flex items-center gap-2">
-                                <i className="fas fa-id-card text-pink-400"></i>
+                                <i className="fas fa-id-card text-[#C43E2E]"></i>
                                 Informações da Banda
                             </h2>
                             <Tooltip text="Dados essenciais para que os contratantes encontrem e identifiquem sua banda ou projeto.">
@@ -142,24 +142,24 @@ const EditProfilePage: React.FC = () => {
                         <div className="space-y-4">
                             <div>
                                 <label className="block text-sm font-medium text-gray-300 mb-2">Nome da Banda / Artístico</label>
-                                <input name="name" value={formData.name} onChange={handleChange} className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-pink-500 focus:outline-none" required />
+                                <input name="name" value={formData.name} onChange={handleChange} className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[#C43E2E] focus:outline-none" required />
                             </div>
                              <div>
                                 <label className="block text-sm font-medium text-gray-300 mb-2">Telefone / WhatsApp</label>
-                                <input name="phone" value={formData.phone} onChange={handleChange} placeholder="Ex: (11) 99999-9999" className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-pink-500 focus:outline-none" />
+                                <input name="phone" value={formData.phone} onChange={handleChange} placeholder="Ex: (11) 99999-9999" className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[#C43E2E] focus:outline-none" />
                             </div>
                              <div>
                                 <label className="block text-sm font-medium text-gray-300 mb-2">Sua Cidade</label>
-                                <input name="city" value={formData.city} onChange={handleChange} placeholder="Ex: São Paulo, SP" className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-pink-500 focus:outline-none" required />
+                                <input name="city" value={formData.city} onChange={handleChange} placeholder="Ex: São Paulo, SP" className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[#C43E2E] focus:outline-none" required />
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label className="block text-sm font-medium text-gray-300 mb-2">Gênero Principal</label>
-                                    <input name="primaryGenre" value={formData.primaryGenre} onChange={handleChange} placeholder="Ex: Rock, MPB, Samba" className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-pink-500 focus:outline-none" required />
+                                    <input name="primaryGenre" value={formData.primaryGenre} onChange={handleChange} placeholder="Ex: Rock, MPB, Samba" className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[#C43E2E] focus:outline-none" required />
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium text-gray-300 mb-2">Gêneros Secundários (separados por vírgula)</label>
-                                    <input name="secondaryGenres" value={formData.secondaryGenres} onChange={handleChange} placeholder="Ex: Indie, Pop Rock, Soul" className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-pink-500 focus:outline-none" />
+                                    <input name="secondaryGenres" value={formData.secondaryGenres} onChange={handleChange} placeholder="Ex: Indie, Pop Rock, Soul" className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[#C43E2E] focus:outline-none" />
                                 </div>
                             </div>
                             {genreTags.length > 0 && (
@@ -175,7 +175,7 @@ const EditProfilePage: React.FC = () => {
                     <div className="bg-gray-800 p-6 rounded-lg">
                          <div className="flex items-center gap-3 mb-4">
                              <h2 className="text-xl font-bold flex items-center gap-2">
-                                <i className="fas fa-photo-video text-pink-400"></i>
+                                <i className="fas fa-photo-video text-[#F3A43B]"></i>
                                 Mídia e Apresentação
                             </h2>
                              <Tooltip text="Sua vitrine! Uma boa foto, um vídeo de performance e uma bio bem escrita são essenciais para chamar a atenção.">
@@ -185,16 +185,16 @@ const EditProfilePage: React.FC = () => {
                          <div className="space-y-4">
                             <div>
                                 <label className="block text-sm font-medium text-gray-300 mb-2">Sua Bio</label>
-                                <textarea name="bio" value={formData.bio} onChange={handleChange} rows={5} className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-pink-500 focus:outline-none" placeholder="Fale sobre sua história, influências e o que torna seu show especial." />
+                                <textarea name="bio" value={formData.bio} onChange={handleChange} rows={5} className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[#C43E2E] focus:outline-none" placeholder="Fale sobre sua história, influências e o que torna seu show especial." />
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-300 mb-2">URL da sua foto de perfil</label>
-                                <input name="imageUrl" value={formData.imageUrl} onChange={handleChange} placeholder="https://..." className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-pink-500 focus:outline-none" />
+                                <input name="imageUrl" value={formData.imageUrl} onChange={handleChange} placeholder="https://..." className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[#C43E2E] focus:outline-none" />
                             </div>
                              <div>
                                 <label className="block text-sm font-medium text-gray-300 mb-2">Link ou ID de vídeo do YouTube</label>
                                 <div className="flex flex-col sm:flex-row gap-4 items-start">
-                                    <input name="youtubeVideoId" value={formData.youtubeVideoId} onChange={handleChange} placeholder="Cole a URL ou ID do vídeo" className="flex-grow w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-pink-500 focus:outline-none" />
+                                    <input name="youtubeVideoId" value={formData.youtubeVideoId} onChange={handleChange} placeholder="Cole a URL ou ID do vídeo" className="flex-grow w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[#C43E2E] focus:outline-none" />
                                     {youtubeId && (
                                         <div className="flex-shrink-0 w-full sm:w-40">
                                             <img src={`https://img.youtube.com/vi/${youtubeId}/mqdefault.jpg`} alt="YouTube video preview" className="rounded-lg w-full aspect-video object-cover bg-gray-900"/>
@@ -208,7 +208,7 @@ const EditProfilePage: React.FC = () => {
                     <div className="bg-gray-800 p-6 rounded-lg">
                         <div className="flex items-center gap-3 mb-4">
                             <h2 className="text-xl font-bold flex items-center gap-2">
-                                <i className="fas fa-guitar text-pink-400"></i>
+                                <i className="fas fa-guitar text-[#663D7A]"></i>
                                 Perfil Freelancer
                             </h2>
                             <Tooltip text="Ative esta opção se você também está disponível para tocar como músico contratado em outros projetos ou bandas.">
@@ -253,7 +253,7 @@ const EditProfilePage: React.FC = () => {
                      <div className="bg-gray-800 p-6 rounded-lg">
                          <div className="flex items-center gap-3 mb-4">
                              <h2 className="text-xl font-bold flex items-center gap-2">
-                                <i className="fas fa-share-alt text-pink-400"></i>
+                                <i className="fas fa-share-alt text-[#2EB67D]"></i>
                                 Redes Sociais
                             </h2>
                              <Tooltip text="Facilite para os contratantes te encontrarem fora da plataforma e para a equipe de produção entrar em contato.">
@@ -264,15 +264,15 @@ const EditProfilePage: React.FC = () => {
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <div>
                                     <label className="block text-sm font-medium text-gray-300 mb-2">Instagram URL</label>
-                                    <input name="instagram" value={formData.instagram} onChange={handleChange} className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-pink-500 focus:outline-none" />
+                                    <input name="instagram" value={formData.instagram} onChange={handleChange} className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[#C43E2E] focus:outline-none" />
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium text-gray-300 mb-2">Spotify URL</label>
-                                    <input name="spotify" value={formData.spotify} onChange={handleChange} className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-pink-500 focus:outline-none" />
+                                    <input name="spotify" value={formData.spotify} onChange={handleChange} className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[#C43E2E] focus:outline-none" />
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium text-gray-300 mb-2">Facebook URL</label>
-                                    <input name="facebook" value={formData.facebook} onChange={handleChange} className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-pink-500 focus:outline-none" />
+                                    <input name="facebook" value={formData.facebook} onChange={handleChange} className="w-full bg-gray-900 border border-gray-700 rounded-md py-2.5 px-4 focus:ring-2 focus:ring-[#C43E2E] focus:outline-none" />
                                 </div>
                             </div>
                         </div>
