@@ -1,4 +1,4 @@
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { PersonalTransaction } from '../data';
 
 export class FinancialService {
@@ -27,7 +27,6 @@ export class FinancialService {
     }
 
     static async getTransactions(artistId: string): Promise<PersonalTransaction[]> {
-        if (!isSupabaseConfigured) return [];
         const { data, error } = await supabase
             .from('personal_transactions')
             .select('*')
@@ -42,7 +41,6 @@ export class FinancialService {
     }
 
     static async addTransaction(artistId: string, transaction: Omit<PersonalTransaction, 'id'>): Promise<PersonalTransaction | null> {
-        if (!isSupabaseConfigured) return null;
         const { data, error } = await supabase
             .from('personal_transactions')
             .insert([this.mapTransactionToDb(transaction, artistId)])
@@ -57,8 +55,6 @@ export class FinancialService {
     }
     
     static async updateTransaction(transactionId: number, updates: Partial<Omit<PersonalTransaction, 'id' | 'type'>>): Promise<PersonalTransaction | null> {
-        if (!isSupabaseConfigured) return null;
-
         const { data, error } = await supabase
             .from('personal_transactions')
             .update(updates)
@@ -74,7 +70,6 @@ export class FinancialService {
     }
     
     static async updateTransactionStatus(transactionId: number, status: 'paid' | 'pending'): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
         const { error } = await supabase
             .from('personal_transactions')
             .update({ status })
@@ -88,7 +83,6 @@ export class FinancialService {
     }
 
     static async deleteTransaction(transactionId: number): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
         const { error } = await supabase
             .from('personal_transactions')
             .delete()

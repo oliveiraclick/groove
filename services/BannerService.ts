@@ -1,4 +1,4 @@
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { PlatformBanner } from '../types';
 import { StorageService } from './StorageService';
 
@@ -7,8 +7,6 @@ type BannerType = 'artist' | 'venue' | 'freelancer' | 'public_artists';
 export class BannerService {
 
     static async getActiveBanner(audience: BannerType): Promise<PlatformBanner | null> {
-        if (!isSupabaseConfigured) return null;
-
         const { data, error } = await supabase
             .from('platform_banners')
             .select('*')
@@ -30,8 +28,6 @@ export class BannerService {
             freelancer: { id: 'freelancer', is_active: false, size: 'standard', frequency_per_day: 1 },
             public_artists: { id: 'public_artists', is_active: false, size: 'standard', frequency_per_day: 1 },
         };
-
-        if (!isSupabaseConfigured) return defaultBanners;
 
         const { data, error } = await supabase
             .from('platform_banners')
@@ -55,8 +51,6 @@ export class BannerService {
         updates: Partial<Omit<PlatformBanner, 'id'>>,
         imageFile?: File | null
     ): Promise<PlatformBanner | null> {
-        if (!isSupabaseConfigured) return null;
-        
         const updatePayload = { ...updates };
 
         try {

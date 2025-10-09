@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 import { GoogleGenAI } from '@google/genai';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
-import { isSupabaseConfigured } from '../supabaseClient';
 import ConfigurationWarning from '../components/ConfigurationWarning';
 
 const GeneratePostPage: React.FC = () => {
@@ -20,7 +19,7 @@ const GeneratePostPage: React.FC = () => {
   // FIX: Use `process.env.API_KEY` as per Gemini API guidelines and to resolve TypeScript error.
   const apiKey = process.env.API_KEY;
 
-  if (!apiKey && isSupabaseConfigured) { // Show Gemini-specific warning only if Supabase is configured
+  if (!apiKey) {
     return <ConfigurationWarning />;
   }
   

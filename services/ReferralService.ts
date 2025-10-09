@@ -1,4 +1,4 @@
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { Referral } from '../types';
 
 export interface ReferralStats {
@@ -15,8 +15,6 @@ export class ReferralService {
             referrals: [],
         };
         
-        if (!isSupabaseConfigured) return defaultStats;
-
         const { data, error } = await supabase
             .from('artists')
             .select('name, created_at, is_pro, pro_subscription_ends_at')
@@ -51,11 +49,6 @@ export class ReferralService {
     // In a real application, this would be a Supabase Edge Function triggered by a webhook
     // from the payment provider (e.g., Stripe) after a successful subscription.
     static async grantReferralReward(newProArtistId: string) {
-        if (!isSupabaseConfigured) {
-            console.log(`[SIMULATION] Granting referral reward for new PRO artist: ${newProArtistId}`);
-            return;
-        }
-
         // 1. Find the new PRO artist and see who referred them
         const { data: newProArtist, error: findError } = await supabase
             .from('artists')

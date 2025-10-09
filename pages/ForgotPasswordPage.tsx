@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase, isSupabaseConfigured } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { useToast } from '../contexts/ToastContext';
 
 const ForgotPasswordPage: React.FC = () => {
@@ -34,10 +34,6 @@ const ForgotPasswordPage: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!isSupabaseConfigured) {
-            showToast('Função desabilitada no modo de demonstração.', 'info');
-            return;
-        }
         setIsLoading(true);
         
         const baseUrl = generateBaseUrl();

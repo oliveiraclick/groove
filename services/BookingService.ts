@@ -1,4 +1,4 @@
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { ArtistService } from './ArtistService';
 import { VenueService } from './VenueService';
 import { Artist, Venue, Booking, Song } from '../types';
@@ -35,8 +35,6 @@ export interface EnrichedBooking {
 
 export class BookingService {
     static async updateBookingSetlist(bookingId: number, setlist: Song[]): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-        
         const { error } = await supabase
             .from('bookings')
             .update({ setlist: setlist })
@@ -50,8 +48,6 @@ export class BookingService {
     }
 
     static async createBooking(payload: CreateBookingPayload, transactionId?: string): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-        
         const artist = await ArtistService.getArtistById(payload.artistId, payload.venueId);
         if (!artist) return false;
 
@@ -104,8 +100,6 @@ export class BookingService {
     }
 
     static async getBookingsForVenue(venueId: string): Promise<EnrichedBooking[]> {
-        if (!isSupabaseConfigured) return [];
-
         // FIX: Fetch venue details to determine pricing based on contractor type.
         const venue = await VenueService.getVenueById(venueId);
 
@@ -154,36 +148,6 @@ export class BookingService {
     }
 
     private static async getPlatformBookingsForArtist(artistId: string): Promise<EnrichedBooking[]> {
-        if (artistId === 'demo-artist-id' && !isSupabaseConfigured) {
-            const todayStr = new Date().toISOString().split('T')[0];
-            const yesterday = new Date();
-            yesterday.setDate(yesterday.getDate() - 1);
-            const yesterdayStr = yesterday.toISOString().split('T')[0];
-
-            return [
-                {
-                    id: 101, artistId: 'demo-artist-id', venueId: 'demo-venue-id', date: todayStr,
-                    venueName: 'Bar do Rock (Show de Hoje)', payment: 500, startTime: '21:00',
-                    endTime: '23:00', isManual: false, payoutStatus: 'pending',
-                    confirmation_pin: '1234', artist_checked_in: false,
-                },
-                {
-                    id: 102, artistId: 'demo-artist-id', venueId: 'another-demo-venue', date: todayStr,
-                    venueName: 'Pub Acústico (Segundo Show)', payment: 350, startTime: '18:00',
-                    endTime: '20:00', isManual: false, payoutStatus: 'pending',
-                    confirmation_pin: '5678', artist_checked_in: false,
-                },
-                {
-                    id: 103, artistId: 'demo-artist-id', venueId: 'demo-venue-id', date: yesterdayStr,
-                    venueName: 'Show de Ontem', payment: 450, startTime: '21:00',
-                    endTime: '23:00', isManual: false, payoutStatus: 'paid',
-                    confirmation_pin: '9012', artist_checked_in: true,
-                    check_in_time: yesterday.toISOString()
-                }
-            ];
-        }
-        if (!isSupabaseConfigured) return [];
-
         const { data, error } = await supabase
             .from('bookings')
             // FIX: Select contractor_type to determine correct pricing.
@@ -230,7 +194,6 @@ export class BookingService {
     }
 
      private static async getManualGigsForArtist(artistId: string): Promise<EnrichedBooking[]> {
-        if (!isSupabaseConfigured) return [];
         const manualGigs = await ManualGigService.getManualGigs(artistId);
         
         return manualGigs.map(gig => ({
@@ -247,8 +210,6 @@ export class BookingService {
     }
 
     static async getTodaysBookingForVenue(venueId: string): Promise<EnrichedBooking | null> {
-        if (!isSupabaseConfigured) return null;
-
         const today = new Date().toISOString().split('T')[0];
         
         const { data, error } = await supabase
@@ -311,46 +272,6 @@ export class BookingService {
             };
         }
 
-        const numericId = Number(bookingId);
-        if ([101, 102, 103].includes(numericId) && !isSupabaseConfigured) {
-            const todayStr = new Date().toISOString().split('T')[0];
-            const yesterday = new Date();
-            yesterday.setDate(yesterday.getDate() - 1);
-            const yesterdayStr = yesterday.toISOString().split('T')[0];
-            const demoBookings: { [key: number]: EnrichedBooking } = {
-                101: {
-                    id: 101, artistId: 'demo-artist-id', venueId: 'demo-venue-id', date: todayStr,
-                    venueName: 'Bar do Rock (Show de Hoje)', payment: 500, startTime: '21:00',
-                    endTime: '23:00', isManual: false, payoutStatus: 'pending',
-                    confirmation_pin: '1234', artist_checked_in: false,
-                },
-                102: {
-                    id: 102, artistId: 'demo-artist-id', venueId: 'another-demo-venue', date: todayStr,
-                    venueName: 'Pub Acústico (Segundo Show)', payment: 350, startTime: '18:00',
-                    endTime: '20:00', isManual: false, payoutStatus: 'pending',
-                    confirmation_pin: '5678', artist_checked_in: false,
-                },
-                103: {
-                    id: 103, artistId: 'demo-artist-id', venueId: 'demo-venue-id', date: yesterdayStr,
-                    venueName: 'Show de Ontem', payment: 450, startTime: '21:00',
-                    endTime: '23:00', isManual: false, payoutStatus: 'paid',
-                    confirmation_pin: '9012', artist_checked_in: true,
-                    check_in_time: yesterday.toISOString()
-                }
-            };
-            const bookingData = demoBookings[numericId];
-            if (bookingData) {
-                const [artist, venue] = await Promise.all([
-                    ArtistService.getArtistById(bookingData.artistId),
-                    VenueService.getVenueById(bookingData.venueId!)
-                ]);
-                return { ...bookingData, artist, venue };
-            }
-        }
-
-        if (!isSupabaseConfigured) return null;
-
-
         const { data, error } = await supabase
             .from('bookings')
             .select('*, setlist')
@@ -400,8 +321,6 @@ export class BookingService {
     }
 
     static async confirmArtistPresence(bookingId: number, pin: string, artistId: string): Promise<{success: boolean, message: string}> {
-        if (!isSupabaseConfigured) return { success: false, message: 'Supabase não configurado.'};
-
         const { data: booking, error: fetchError } = await supabase
             .from('bookings')
             .select('confirmation_pin, artist_id')

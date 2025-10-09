@@ -21,7 +21,8 @@ const SetlistBuilderPage: React.FC = () => {
     
     const apiKey = process.env.API_KEY;
 
-    if (!apiKey && isSupabaseConfigured) {
+    // FIX: Display warning if either Supabase or Gemini API key is missing, as both are needed.
+    if (!apiKey || !isSupabaseConfigured) {
         return <ConfigurationWarning />;
     }
   

@@ -1,11 +1,9 @@
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { PublicRating } from '../types';
 import { VenueService } from './VenueService';
 
 export class PublicRatingService {
   static async getRatingsForArtist(artistId: string): Promise<PublicRating[]> {
-    if (!isSupabaseConfigured) return [];
-    
     const { data, error } = await supabase
       .from('public_ratings')
       .select('*, venues(name)')
@@ -29,8 +27,6 @@ export class PublicRatingService {
   }
 
   static async submitRating(ratingData: Omit<PublicRating, 'id' | 'createdAt' | 'venueName'>): Promise<boolean> {
-    if (!isSupabaseConfigured) return false;
-
     // 1. Insert the new rating
     const { error: insertError } = await supabase
       .from('public_ratings')

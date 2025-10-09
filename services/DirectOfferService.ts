@@ -1,5 +1,5 @@
 import { DirectGigOffer, Venue, Artist } from '../types';
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { VenueService } from './VenueService';
 import { ArtistService } from './ArtistService';
 
@@ -38,8 +38,6 @@ export class DirectOfferService {
     }
     
     static async createOffer(offerData: Omit<DirectGigOffer, 'id' | 'status'>): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-
         const { error } = await supabase
             .from('direct_offers')
             .insert([this.mapOfferToDb(offerData)]);
@@ -52,8 +50,6 @@ export class DirectOfferService {
     }
 
     static async getPendingOffersForArtist(artistId: string): Promise<EnrichedDirectOffer[]> {
-        if (!isSupabaseConfigured) return [];
-
         const { data, error } = await supabase
             .from('direct_offers')
             .select('*, venues (*)') // Join with venues
@@ -74,7 +70,6 @@ export class DirectOfferService {
     }
     
     static async getAllOffersForArtist(artistId: string): Promise<EnrichedDirectOffer[]> {
-        if (!isSupabaseConfigured) return [];
         const { data, error } = await supabase
             .from('direct_offers')
             .select('*, venues (*)')
@@ -93,7 +88,6 @@ export class DirectOfferService {
     }
 
     static async getAllOffersForVenue(venueId: string): Promise<EnrichedDirectOffer[]> {
-        if (!isSupabaseConfigured) return [];
         const { data, error } = await supabase
             .from('direct_offers')
             .select('*, artists (*)')
@@ -113,8 +107,6 @@ export class DirectOfferService {
     }
     
     static async updateOfferStatus(offerId: number, status: 'accepted' | 'declined' | 'pending' | 'countered'): Promise<boolean> {
-         if (!isSupabaseConfigured) return false;
-
         const { error } = await supabase
             .from('direct_offers')
             .update({ status })
@@ -128,8 +120,6 @@ export class DirectOfferService {
     }
 
     static async updateOfferTerms(offerId: number, newTerms: Partial<DirectGigOffer>): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-
         const { error } = await supabase
             .from('direct_offers')
             .update({
@@ -151,8 +141,6 @@ export class DirectOfferService {
     // This is a complex transaction that should ideally be an RPC function in Supabase
     // to ensure atomicity.
     static async acceptOffer(offer: EnrichedDirectOffer): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-
         // 1. Update offer status
         const statusUpdated = await this.updateOfferStatus(offer.id, 'accepted');
         if (!statusUpdated) return false;

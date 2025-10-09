@@ -6,7 +6,7 @@ import { Notification } from '../types';
 import NotificationPanel from './NotificationPanel';
 import { NotificationService } from '../services/NotificationService';
 import { ChatService } from '../services/ChatService';
-import { supabase, isSupabaseConfigured } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { useBranding } from '../contexts/BrandingContext';
 
 
@@ -56,9 +56,6 @@ const Header: React.FC = () => {
     fetchNotifications();
     fetchUnreadMessages();
     
-    // FIX: Prevent Supabase real-time subscription if not configured, which causes a crash.
-    if (!isSupabaseConfigured) return;
-
     // Realtime subscription for messages
     const messageChannel = supabase
         .channel('public:messages')

@@ -1,5 +1,5 @@
 import { Venue } from '../types';
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 
 export class VenueService {
     
@@ -65,8 +65,6 @@ export class VenueService {
     }
 
     static async getAllVenues(): Promise<Venue[]> {
-        if (!isSupabaseConfigured) return [];
-        
         const { data, error } = await supabase
             .from('venues')
             .select('*')
@@ -82,7 +80,6 @@ export class VenueService {
     }
     
     static async getAllVenuesForAdmin(): Promise<Venue[]> {
-        if (!isSupabaseConfigured) return [];
          const { data, error } = await supabase
             .from('venues')
             .select('*')
@@ -95,26 +92,6 @@ export class VenueService {
     }
     
     static async getVenueById(id: string): Promise<Venue | null> {
-        if (!isSupabaseConfigured) {
-             if (id === 'demo-venue-id') {
-                return {
-                    id: 'demo-venue-id',
-                    name: 'Bar do Rock (Demo)',
-                    address: 'Avenida Paulista, 1000',
-                    city: 'São Paulo',
-                    imageUrl: 'https://images.pexels.com/photos/1449775/pexels-photo-1449775.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
-                    email: 'denys@groovemusic.com.br',
-                    phone: '(11) 98888-8888',
-                    status: 'active',
-                    contractor_type: 'company',
-                    description: 'Este é um perfil de local de demonstração para testes offline. Explore a contratação de artistas e gerenciamento de eventos.',
-                    musicStyles: ['Rock', 'Pop Rock', 'Indie'],
-                    profile_completeness: { is_complete: true, missing_fields: [] },
-                } as Venue;
-            }
-            return null;
-        }
-
         const { data, error } = await supabase
             .from('venues')
             .select('*')
@@ -129,8 +106,6 @@ export class VenueService {
     }
 
     static async updateVenue(venueId: string, updates: Partial<Venue>): Promise<Venue | null> {
-        if (!isSupabaseConfigured) return null;
-    
         const dbPayload = this.mapVenueToDb(updates);
     
         const { data, error } = await supabase

@@ -1,4 +1,4 @@
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { PlatformPopup } from '../types';
 import { StorageService } from './StorageService';
 
@@ -6,8 +6,6 @@ export class PopupService {
     static POPUP_ID = 1; // Assuming a single, global popup
 
     static async getActivePopup(): Promise<PlatformPopup | null> {
-        if (!isSupabaseConfigured) return null;
-
         const { data, error } = await supabase
             .from('platform_popups')
             .select('*')
@@ -23,8 +21,6 @@ export class PopupService {
     }
 
     static async getPopupSettings(): Promise<PlatformPopup | null> {
-        if (!isSupabaseConfigured) return null;
-
         const { data, error } = await supabase
             .from('platform_popups')
             .select('*')
@@ -42,8 +38,6 @@ export class PopupService {
         updates: Partial<Omit<PlatformPopup, 'id'>>,
         imageFile?: File | null
     ): Promise<PlatformPopup | null> {
-        if (!isSupabaseConfigured) return null;
-        
         const currentData = await this.getPopupSettings();
         const updatePayload = { ...updates };
 

@@ -1,5 +1,5 @@
 import { GoogleGenAI, Type } from '@google/genai';
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { AdminService } from './AdminService';
 
 // This interface now matches the expected DB structure more closely.
@@ -61,8 +61,6 @@ export class ModerationService {
     }
     
     static async createFlag(flagData: Omit<FlaggedContent, 'id' | 'timestamp' | 'reporter'>): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-
         const { error } = await supabase.from('flagged_content').insert({
             type: flagData.type,
             content: flagData.content,
@@ -79,8 +77,6 @@ export class ModerationService {
     }
 
     static async getFlaggedContent(): Promise<FlaggedContent[]> {
-        if (!isSupabaseConfigured) return [];
-
         const { data, error } = await supabase
             .from('flagged_content')
             .select('*')
@@ -104,8 +100,6 @@ export class ModerationService {
     }
 
     static async resolveFlag(flagId: number, action: 'ignore' | 'remove' | 'block', item: FlaggedContent): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-
         let success = true;
 
         if (action === 'block') {

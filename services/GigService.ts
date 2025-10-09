@@ -1,5 +1,5 @@
 import { GigOffer, Venue, Artist } from '../types';
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { VenueService } from './VenueService';
 import { ArtistService } from './ArtistService';
 import { GigNotificationService } from './GigNotificationService';
@@ -44,8 +44,6 @@ export class GigService {
      * Fetches all gigs with status 'open' and enriches them with venue details.
      */
     static async getAllOpenGigs(): Promise<EnrichedGig[]> {
-        if (!isSupabaseConfigured) return [];
-
         const { data: gigsData, error } = await supabase
             .from('gig_offers')
             .select('*, venues (*)') // Join all columns from venues
@@ -66,8 +64,6 @@ export class GigService {
      * Fetches all gigs for a specific venue, enriching with artist details if booked.
      */
     static async getGigsForVenue(venueId: string): Promise<EnrichedGig[]> {
-        if (!isSupabaseConfigured) return [];
-        
         const { data, error } = await supabase
             .from('gig_offers')
             .select('*, artists (*)') // Join with artists table
@@ -88,8 +84,6 @@ export class GigService {
      * Books a gig for an artist, ensuring transactional consistency by creating a booking record.
      */
     static async bookGig(gigId: number, artistId: string): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-
         // Step 1: Atomically update the gig offer to 'booked'
         const { data: updatedGig, error } = await supabase
             .from('gig_offers')
@@ -144,8 +138,6 @@ export class GigService {
      * Adds a new gig offer.
      */
     static async addGig(gigData: Omit<GigOffer, 'id' | 'status' | 'bookedByArtistId'>): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-
         const { error } = await supabase
             .from('gig_offers')
             .insert([this.mapGigToDb(gigData)]);
@@ -168,8 +160,6 @@ export class GigService {
      * Deletes a gig offer.
      */
     static async deleteGig(gigId: number): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-
         const { error } = await supabase
             .from('gig_offers')
             .delete()

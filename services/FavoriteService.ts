@@ -1,4 +1,4 @@
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { ArtistService } from './ArtistService';
 import { VenueService } from './VenueService';
 import { Artist, Venue } from '../types';
@@ -6,8 +6,6 @@ import { Artist, Venue } from '../types';
 export class FavoriteService {
 
     static async isFavorite(userAuthId: string, favoritedProfileId: string): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-
         const { data, error } = await supabase
             .from('favorites')
             .select('user_id')
@@ -23,8 +21,6 @@ export class FavoriteService {
     }
 
     static async addFavorite(userAuthId: string, favoritedProfileId: string): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-
         const { error } = await supabase
             .from('favorites')
             .insert({ user_id: userAuthId, favorited_profile_id: favoritedProfileId });
@@ -37,8 +33,6 @@ export class FavoriteService {
     }
 
     static async removeFavorite(userAuthId: string, favoritedProfileId: string): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-
         const { error } = await supabase
             .from('favorites')
             .delete()
@@ -53,8 +47,6 @@ export class FavoriteService {
     }
 
     static async getEnrichedFavoritesForVenue(venueAuthId: string): Promise<Artist[]> {
-        if (!isSupabaseConfigured) return [];
-
         const { data, error } = await supabase
             .from('favorites')
             .select('favorited_profile_id')
@@ -82,8 +74,6 @@ export class FavoriteService {
     }
 
     static async getEnrichedFavoritesForArtist(artistAuthId: string): Promise<Venue[]> {
-        if (!isSupabaseConfigured) return [];
-
         const { data, error } = await supabase
             .from('favorites')
             .select('favorited_profile_id')

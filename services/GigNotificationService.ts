@@ -1,5 +1,5 @@
 import { Artist, GigOffer } from '../types';
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { ArtistService } from './ArtistService';
 import { EmailService } from './EmailService';
 import { VenueService } from './VenueService';
@@ -10,11 +10,6 @@ export class GigNotificationService {
    * @param gig A vaga de show que foi criada.
    */
   static async notifyRelevantArtists(gig: Omit<GigOffer, 'id' | 'status' | 'bookedByArtistId'>) {
-    if (!isSupabaseConfigured) {
-      console.log('Simulando envio de notificação de show, pois o Supabase não está configurado.');
-      return;
-    }
-
     // 1. Obter detalhes completos da vaga (precisamos do nome do local)
     const venue = await VenueService.getVenueById(gig.venueId);
     if (!venue) {

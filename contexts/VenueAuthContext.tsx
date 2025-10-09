@@ -1,7 +1,7 @@
 import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Venue } from '../data';
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { VenueService } from '../services/VenueService';
 import type { User } from '@supabase/supabase-js';
 import { ProfileCompletenessService } from '../services/ProfileCompletenessService';
@@ -36,11 +36,6 @@ export const VenueAuthProvider: React.FC<{ children: ReactNode }> = ({ children 
   const navigate = useNavigate();
   
   useEffect(() => {
-    if (!isSupabaseConfigured) {
-        setIsLoading(false);
-        return;
-    }
-
     const checkSession = async () => {
         const { data: { session } } = await supabase.auth.getSession();
         if (session?.user && session.user.user_metadata?.user_type === 'venue') {
@@ -76,18 +71,6 @@ export const VenueAuthProvider: React.FC<{ children: ReactNode }> = ({ children 
 
 
   const login = async (email: string, pass: string): Promise<LoginResult> => {
-    if (!isSupabaseConfigured) {
-        if (email.toLowerCase() === 'denys@groovemusic.com.br' && pass === 'Vendas@123') {
-            const demoVenueProfile = await VenueService.getVenueById('demo-venue-id');
-            if (demoVenueProfile) {
-                setCurrentVenue(demoVenueProfile);
-                setAuthUser({ id: 'demo-venue-id', email: 'denys@groovemusic.com.br', user_metadata: { user_type: 'venue' } } as User);
-                return { success: true };
-            }
-            return { success: false, message: 'Local de demonstração não encontrado.' };
-        }
-        return { success: false, message: "Modo de demonstração: use denys@groovemusic.com.br e Vendas@123" };
-    }
     const { error } = await supabase.auth.signInWithPassword({ email, password: pass });
     if (error) {
         return { success: false, message: error.message };
@@ -97,19 +80,13 @@ export const VenueAuthProvider: React.FC<{ children: ReactNode }> = ({ children 
   };
 
   const logout = async () => {
-    if (isSupabaseConfigured) {
-        await supabase.auth.signOut();
-    }
+    await supabase.auth.signOut();
     setCurrentVenue(null);
     setAuthUser(null);
     navigate('/venue-login');
   };
   
   const signup = async (venueData: Partial<Venue>): Promise<SignupResult> => {
-      if (!isSupabaseConfigured) {
-          return { success: false, error: "Supabase não está configurado." };
-      }
-      
       const { data, error } = await supabase.auth.signUp({
           email: venueData.email!,
           password: venueData.password!,
@@ -149,14 +126,7 @@ export const VenueAuthProvider: React.FC<{ children: ReactNode }> = ({ children 
 
   const updateVenueProfile = async (updatedData: Partial<Venue>) => {
     if (!currentVenue || !authUser) return;
-    if (!isSupabaseConfigured) {
-        // In demo mode, just update local state
-        const updatedVenue = { ...currentVenue, ...updatedData };
-        const completeness = ProfileCompletenessService.checkVenueCompleteness(updatedVenue);
-        setCurrentVenue({ ...updatedVenue, profile_completeness: completeness });
-        return;
-    }
-
+    
     const updatedVenue = await VenueService.updateVenue(authUser.id, updatedData);
     if (updatedVenue) {
          const completeness = ProfileCompletenessService.checkVenueCompleteness(updatedVenue);

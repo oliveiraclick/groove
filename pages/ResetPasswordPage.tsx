@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { supabase, isSupabaseConfigured } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { useToast } from '../contexts/ToastContext';
 
 const ResetPasswordPage: React.FC = () => {
@@ -25,10 +25,6 @@ const ResetPasswordPage: React.FC = () => {
         e.preventDefault();
         if (password !== confirmPassword) {
             showToast('As senhas não coincidem.', 'error');
-            return;
-        }
-        if (!isSupabaseConfigured) {
-            showToast('Função desabilitada no modo de demonstração.', 'info');
             return;
         }
        

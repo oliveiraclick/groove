@@ -1,4 +1,4 @@
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { FinancialService } from './FinancialService';
 
 export interface ManualGig {
@@ -41,7 +41,6 @@ export class ManualGigService {
     }
 
     static async getManualGigs(artistId: string): Promise<ManualGig[]> {
-        if (!isSupabaseConfigured) return [];
         const { data, error } = await supabase
             .from('manual_gigs')
             .select('*')
@@ -55,7 +54,6 @@ export class ManualGigService {
     }
     
      static async getManualGigById(gigId: number): Promise<ManualGig | null> {
-        if (!isSupabaseConfigured) return null;
         const { data, error } = await supabase
             .from('manual_gigs')
             .select('*')
@@ -67,8 +65,6 @@ export class ManualGigService {
     }
 
     static async addManualGig(payload: ManualGigPayload, artistId: string, currentBookedDates: string[]): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-        
         // Add to manual_gigs table
         const { data: newGig, error } = await supabase
             .from('manual_gigs')
@@ -106,8 +102,6 @@ export class ManualGigService {
     }
 
     static async updateManualGig(gigId: number, payload: ManualGigPayload, artistId: string, currentBookedDates: string[]): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-        
         const { data: oldGigData, error: fetchError } = await supabase.from('manual_gigs').select('date').eq('id', gigId).single();
         if(fetchError) { console.error(fetchError); return false; }
         const oldDate = oldGigData.date;
@@ -133,8 +127,6 @@ export class ManualGigService {
     }
 
     static async deleteManualGig(gigId: number, artistId: string, currentBookedDates: string[]): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-        
         const { data: gigToDelete, error: fetchError } = await supabase.from('manual_gigs').select('date').eq('id', gigId).single();
         if (fetchError) { console.error(fetchError); return false; }
         

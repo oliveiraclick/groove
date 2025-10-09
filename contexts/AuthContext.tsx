@@ -1,7 +1,7 @@
 import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Artist } from '../data';
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { ArtistService } from '../services/ArtistService';
 import type { User } from '@supabase/supabase-js';
 import { ProfileCompletenessService } from '../services/ProfileCompletenessService';
@@ -45,15 +45,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   
   // This effect runs on mount to check for an existing session
   useEffect(() => {
-    if (!isSupabaseConfigured) {
-        setIsLoading(false);
-        return;
-    }
-
     const checkSession = async () => {
         const { data: { session } } = await supabase.auth.getSession();
         
-        const adminEmail = ((import.meta as any).env.VITE_ADMIN_EMAIL || '').toLowerCase();
+        const adminEmail = (process.env.VITE_ADMIN_EMAIL || '').toLowerCase();
         const adminEmails = [adminEmail, 'denys@groovemusic.com.br'].filter(Boolean);
 
         if (session?.user) {
@@ -80,7 +75,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     
     const { data: authListener } = supabase.auth.onAuthStateChange(async (_event, session) => {
         setIsLoading(true);
-        const adminEmail = ((import.meta as any).env.VITE_ADMIN_EMAIL || '').toLowerCase();
+        const adminEmail = (process.env.VITE_ADMIN_EMAIL || '').toLowerCase();
         const adminEmails = [adminEmail, 'denys@groovemusic.com.br'].filter(Boolean);
 
         if (session?.user) {
@@ -113,18 +108,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // Login function for artists
   const login = async (email: string, pass: string): Promise<LoginResult> => {
-    if (!isSupabaseConfigured) {
-        if (email.toLowerCase() === 'denys@groovemusic.com.br' && pass === 'Vendas@123') {
-            const demoArtistProfile = await ArtistService.getArtistById('demo-artist-id');
-            if (demoArtistProfile) {
-                setArtist(demoArtistProfile);
-                setAuthUser({ id: demoArtistProfile.id, email: demoArtistProfile.email, user_metadata: { user_type: 'artist' } } as User);
-                return { success: true };
-            }
-            return { success: false, message: "Artista de demonstração não encontrado." };
-        }
-        return { success: false, message: "Modo de demonstração: use denys@groovemusic.com.br e Vendas@123" };
-    }
     const { error } = await supabase.auth.signInWithPassword({ email, password: pass });
     if (error) {
         return { success: false, message: error.message };
@@ -135,9 +118,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // Logout function for artists and admins
   const logout = async () => {
-    if (isSupabaseConfigured) {
-        await supabase.auth.signOut();
-    }
+    await supabase.auth.signOut();
     setArtist(null);
     setAuthUser(null);
     setIsAdminAuthenticated(false);
@@ -146,9 +127,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   
   // Signup function for artists
   const signup = async (name: string, email: string, pass: string, city: string, referrerId: string | null, phone: string): Promise<SignupResult> => {
-    if (!isSupabaseConfigured) {
-        return { success: false, error: "Supabase não está configurado." };
-    }
     const { data, error } = await supabase.auth.signUp({
         email,
         password: pass,
@@ -198,13 +176,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Function to update the artist's profile
   const updateArtistProfile = async (updatedData: Partial<Artist>) => {
     if (!artist || !authUser) return;
-    if (!isSupabaseConfigured) {
-        // In demo mode, just update the local state
-        const updatedArtist = { ...artist, ...updatedData };
-        const completeness = ProfileCompletenessService.checkArtistCompleteness(updatedArtist);
-        setArtist({ ...updatedArtist, profile_completeness: completeness });
-        return;
-    }
 
     const dbPayload = ArtistService.mapArtistToDb(updatedData);
 
@@ -240,15 +211,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // Admin-specific login
   const adminLogin = async (email: string, pass: string): Promise<boolean> => {
-     if (!isSupabaseConfigured) {
-        if (email.toLowerCase() === 'denys@groovemusic.com.br' && pass === 'Vendas@123') {
-            setIsAdminAuthenticated(true);
-            setAuthUser({ id: 'demo-admin-id', email } as User);
-            return true;
-        }
-        return false;
-    }
-    
     // When supabase is configured, just try to sign in. The auth listener will determine if it's an admin.
     const { error } = await supabase.auth.signInWithPassword({ email, password: pass });
     return !error;

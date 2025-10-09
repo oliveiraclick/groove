@@ -1,10 +1,9 @@
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { SupportTicket } from '../types';
 
 export class SupportService {
 
     static async createTicket(ticketData: Omit<SupportTicket, 'id' | 'created_at' | 'status'>): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
         const { error } = await supabase.from('support_tickets').insert([{ ...ticketData, status: 'open' }]);
         if (error) {
             console.error("Error creating support ticket:", error.message);
@@ -14,7 +13,6 @@ export class SupportService {
     }
 
     static async getAllTickets(): Promise<SupportTicket[]> {
-        if (!isSupabaseConfigured) return [];
         const { data, error } = await supabase
             .from('support_tickets')
             .select('*, bookings(*, artists(name), venues(name))')
@@ -46,7 +44,6 @@ export class SupportService {
     }
 
     static async updateTicketStatus(ticketId: number, status: 'open' | 'in_progress' | 'resolved'): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
         const { error } = await supabase
             .from('support_tickets')
             .update({ status })

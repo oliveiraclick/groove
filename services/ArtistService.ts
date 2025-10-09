@@ -1,4 +1,4 @@
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { Artist } from '../types';
 import { SpecialPriceService } from './SpecialPriceService';
 
@@ -83,7 +83,6 @@ export class ArtistService {
     }
 
     static async getAllArtists(): Promise<Artist[]> {
-        if (!isSupabaseConfigured) return [];
         const { data, error } = await supabase
             .from('artists')
             .select('*')
@@ -100,7 +99,6 @@ export class ArtistService {
     }
 
     static async getAllArtistsForAdmin(): Promise<Artist[]> {
-        if (!isSupabaseConfigured) return [];
         const { data, error } = await supabase.from('artists').select('*').order('name');
         if (error) {
             console.error("Error fetching all artists for admin:", error.message);
@@ -110,35 +108,6 @@ export class ArtistService {
     }
     
     static async getArtistById(id: string, viewerId?: string): Promise<Artist | null> {
-        if (!isSupabaseConfigured) {
-            if (id === 'demo-artist-id') {
-                return {
-                    id: 'demo-artist-id',
-                    name: 'Artista Demo',
-                    email: 'denys@groovemusic.com.br',
-                    phone: '(11) 99999-9999',
-                    city: 'São Paulo',
-                    genre: { primary: 'Rock', secondary: ['Pop', 'Indie'] },
-                    imageUrl: 'https://images.pexels.com/photos/995301/pexels-photo-995301.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
-                    youtubeVideoId: 'dQw4w9WgXcQ',
-                    bio: 'Este é um perfil de artista de demonstração para testes offline. Todas as funcionalidades estão disponíveis para exploração.',
-                    socials: { instagram: '#', spotify: '#', facebook: '#' },
-                    bookedDates: [],
-                    gallery: [],
-                    plans: [
-                        { id: 1, name: 'Show Acústico', priceCompany: 800, priceIndividual: 700, description: 'Apresentação de 2 horas em formato voz e violão.', includes: ['Equipamento de som básico'], costs: [] },
-                        { id: 2, name: 'Banda Completa', priceCompany: 2000, priceIndividual: 1800, description: 'Show de 3 horas com banda completa (4 integrantes).', includes: ['Banda', 'Iluminação básica'], costs: [] },
-                    ],
-                    repertoire: [{title: 'Wonderwall', artist: 'Oasis'}, {title: 'Smells Like Teen Spirit', artist: 'Nirvana'}],
-                    testimonials: [],
-                    status: 'approved',
-                    is_pro: true, // Give PRO access for demo
-                    profile_completeness: { is_complete: true, missing_fields: [] },
-                } as Artist;
-            }
-            return null;
-        }
-
         const { data, error } = await supabase
             .from('artists')
             .select('*')
@@ -173,7 +142,6 @@ export class ArtistService {
     }
 
     static async getFeaturedArtists(limit: number = 6): Promise<Artist[]> {
-         if (!isSupabaseConfigured) return [];
          const { data, error } = await supabase
             .from('artists')
             .select('*')
@@ -189,7 +157,6 @@ export class ArtistService {
     }
     
     static async getGenresWithImages(): Promise<{ genre: string, imageUrl: string }[]> {
-        if (!isSupabaseConfigured) return [];
         // This should be an RPC call for efficiency, but we can simulate it client-side
         const { data, error } = await supabase
             .from('artists')

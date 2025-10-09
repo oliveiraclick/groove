@@ -1,11 +1,9 @@
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 
 export class StorageService {
     static BUCKET_NAME = 'media';
 
     static async uploadFile(file: File, path: string): Promise<string | null> {
-        if (!isSupabaseConfigured) return null;
-
         const { error } = await supabase.storage
             .from(this.BUCKET_NAME)
             .upload(path, file, {
@@ -27,8 +25,6 @@ export class StorageService {
     }
 
     static async deleteFile(publicUrl: string): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-
         try {
             // Remove any cache-busting query params
             const cleanUrl = publicUrl.split('?')[0];

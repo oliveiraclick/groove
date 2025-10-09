@@ -159,7 +159,8 @@ const RepertoireAnalyticsPage: React.FC = () => {
         return venue ? ` no ${venue.name}` : '';
     }, [selectedVenueId, availableVenues]);
 
-    if (!apiKey && isSupabaseConfigured) return <ConfigurationWarning />;
+    // FIX: Display warning if either Supabase or Gemini API key is missing, as both are needed.
+    if (!apiKey || !isSupabaseConfigured) return <ConfigurationWarning />;
 
     if (isLoading) {
         return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-pink-500"></i></div>;

@@ -1,10 +1,9 @@
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { SpecialPrice, Venue } from '../types';
 
 export class SpecialPriceService {
 
     static async getSpecialPrices(artistId: string, venueId: string): Promise<Omit<SpecialPrice, 'venues'>[]> {
-        if (!isSupabaseConfigured) return [];
         const { data, error } = await supabase
             .from('special_prices')
             .select('*')
@@ -19,7 +18,6 @@ export class SpecialPriceService {
     }
 
     static async getSpecialPricesForArtist(artistId: string): Promise<SpecialPrice[]> {
-        if (!isSupabaseConfigured) return [];
         const { data, error } = await supabase
             .from('special_prices')
             .select('*, venues (id, name, address, imageUrl)')
@@ -33,8 +31,6 @@ export class SpecialPriceService {
     }
     
     static async setSpecialPricesForVenue(artistId: string, venueId: string, prices: SpecialPrice[]): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-
         const upsertData = prices.map(p => ({
             artist_id: artistId,
             venue_id: venueId,
@@ -55,8 +51,6 @@ export class SpecialPriceService {
     }
 
     static async deleteSpecialPricesForVenue(artistId: string, venueId: string): Promise<boolean> {
-        if (!isSupabaseConfigured) return false;
-        
         const { error } = await supabase
             .from('special_prices')
             .delete()

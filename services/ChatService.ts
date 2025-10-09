@@ -1,4 +1,4 @@
-import { isSupabaseConfigured, supabase } from '../supabaseClient';
+import { supabase } from '../supabaseClient';
 import { ArtistService } from './ArtistService';
 import { VenueService } from './VenueService';
 import { Artist } from '../types';
@@ -40,8 +40,6 @@ export interface EnrichedConversation {
 export class ChatService {
 
     static async findOrCreateConversation(artistId: string, venueId: string): Promise<Conversation | null> {
-        if (!isSupabaseConfigured) return null;
-
         const { data: existing, error: findError } = await supabase
             .from('conversations')
             .select('*')
@@ -73,7 +71,6 @@ export class ChatService {
     }
     
     static async getConversation(conversationId: number): Promise<Conversation | null> {
-        if (!isSupabaseConfigured) return null;
         const { data, error } = await supabase.from('conversations').select('*').eq('id', conversationId).single();
         if (error) { console.error("Error getting conversation:", error.message); return null; }
         return data;
@@ -90,7 +87,6 @@ export class ChatService {
     }
 
     static async getMessages(conversationId: number): Promise<Message[]> {
-        if (!isSupabaseConfigured) return [];
         const { data, error } = await supabase.from('messages').select('*').eq('conversation_id', conversationId).order('created_at');
         if (error) { console.error("Error getting messages:", error.message); return []; }
         return data || [];
@@ -102,7 +98,7 @@ export class ChatService {
         senderType: 'artist' | 'venue', 
         content: string
     ): Promise<{ success: boolean; blocked?: boolean; reason?: string; }> {
-        if (!isSupabaseConfigured || !content.trim()) return { success: false };
+        if (!content.trim()) return { success: false };
 
         // 1. Check for violations
         const moderationResult = await ModerationService.checkMessageForViolations(content);
@@ -150,8 +146,6 @@ export class ChatService {
     }
     
     static subscribeToMessages(conversationId: number, onNewMessage: (payload: Message) => void) {
-        if (!isSupabaseConfigured) return { unsubscribe: () => {} };
-        
         const channel = supabase.channel(`messages-conv-${conversationId}`)
             .on(
                 'postgres_changes',
@@ -166,7 +160,6 @@ export class ChatService {
     }
     
     static async markMessagesAsRead(conversationId: number, readerAuthId: string) {
-        if (!isSupabaseConfigured) return;
         // This is a placeholder for an RPC function `mark_messages_as_read`
         // which would be much more efficient.
         const { data: messagesToUpdate, error } = await supabase
@@ -188,8 +181,6 @@ export class ChatService {
     }
 
     static async getUnreadMessageCount(userAuthId: string, userType: 'artist' | 'venue', userId: string): Promise<number> {
-        if (!isSupabaseConfigured) return 0;
-
         const column = userType === 'artist' ? 'artist_id' : 'venue_id';
         
         const { data: conversations, error: convError } = await supabase
@@ -220,8 +211,6 @@ export class ChatService {
     }
     
     static async getConversationsForUser(userId: string, userType: 'artist' | 'venue', userAuthId: string): Promise<EnrichedConversation[]> {
-        if (!isSupabaseConfigured) return [];
-
         const column = userType === 'artist' ? 'artist_id' : 'venue_id';
 
         const { data: conversations, error: convError } = await supabase
