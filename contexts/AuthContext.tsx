@@ -118,7 +118,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             const demoArtistProfile = await ArtistService.getArtistById('demo-artist-id');
             if (demoArtistProfile) {
                 setArtist(demoArtistProfile);
-                setAuthUser({ id: demoArtistProfile.id, email: demoArtistProfile.email } as User);
+                setAuthUser({ id: demoArtistProfile.id, email: demoArtistProfile.email, user_metadata: { user_type: 'artist' } } as User);
                 return { success: true };
             }
             return { success: false, message: "Artista de demonstração não encontrado." };
