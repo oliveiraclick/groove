@@ -1,0 +1,100 @@
+import React, { useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import { useToast } from '../contexts/ToastContext';
+import { StorageService } from '../services/StorageService';
+import EmptyState from '../components/EmptyState';
+
+const EditGalleryPage: React.FC = () => {
+    const { artist, updateArtistProfile } = useAuth();
+    const [gallery, setGallery] = useState<string[]>(artist?.gallery || []);
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const { showToast } = useToast();
+    const [isUploading, setIsUploading] = useState(false);
+
+    if (!artist) {
+        return <div className="text-center py-12"><i className="fas fa-spinner fa-spin text-4xl text-pink-500"></i></div>;
+    }
+
+    const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files && e.target.files[0]) {
+            const file = e.target.files[0];
+            setIsUploading(true);
+            const filePath = `artists/${artist.id}/gallery/${Date.now()}_${file.name}`;
+            const publicUrl = await StorageService.uploadFile(file, filePath);
+            setIsUploading(false);
+
+            if (publicUrl) {
+                const newGallery = [...gallery, publicUrl];
+                setGallery(newGallery);
+                await updateArtistProfile({ gallery: newGallery });
+                showToast('Imagem adicionada!', 'success');
+            } else {
+                showToast('Falha no upload da imagem.', 'error');
+            }
+        }
+    };
+    
+    const handleRemoveImage = async (imageUrl: string) => {
+        if (!window.confirm("Tem certeza que deseja remover esta imagem?")) return;
+        
+        const originalGallery = [...gallery];
+        const newGallery = gallery.filter(img => img !== imageUrl);
+        setGallery(newGallery);
+
+        try {
+            await updateArtistProfile({ gallery: newGallery });
+            showToast('Imagem removida com sucesso!', 'success');
+        } catch (error) {
+            showToast('Erro ao remover a imagem. Restaurando...', 'error');
+            setGallery(originalGallery);
+        }
+    };
+
+    return (
+        <div>
+            <div className="flex flex-col md:flex-row justify-between md:items-center mb-8 gap-4">
+                <div className="flex items-center gap-4">
+                    <Link to="/dashboard" className="text-gray-400 hover:text-white transition-colors" aria-label="Voltar ao painel">
+                        <i className="fas fa-arrow-left text-2xl"></i>
+                    </Link>
+                    <div>
+                        <h1 className="text-3xl font-bold">Editar Galeria</h1>
+                        <p className="text-gray-400">Adicione ou remova fotos do seu portfólio.</p>
+                    </div>
+                </div>
+                <button 
+                    onClick={() => fileInputRef.current?.click()} 
+                    disabled={isUploading}
+                    className="px-6 py-2 bg-gradient-to-r from-pink-500 to-orange-500 text-white rounded-lg font-semibold hover:shadow-[0_0_15px_rgba(236,72,153,0.7)] disabled:from-gray-600 disabled:to-gray-600 disabled:shadow-none flex items-center justify-center gap-2"
+                >
+                    {isUploading ? <><i className="fas fa-spinner fa-spin"></i>Enviando...</> : <><i className="fas fa-upload"></i>Adicionar Imagem</>}
+                </button>
+                <input type="file" accept="image/*" ref={fileInputRef} onChange={handleFileChange} className="hidden" />
+            </div>
+
+            {gallery.length > 0 ? (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    {gallery.map((img, index) => (
+                        <div key={index} className="relative group aspect-square">
+                           <img src={img} alt={`Imagem da galeria ${index + 1}`} className="w-full h-full object-cover rounded-lg shadow-md" />
+                           <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <button onClick={() => handleRemoveImage(img)} className="w-12 h-12 bg-red-600 text-white rounded-full text-lg flex items-center justify-center hover:bg-red-700">
+                                    <i className="fas fa-trash"></i>
+                                </button>
+                           </div>
+                        </div>
+                    ))}
+                </div>
+            ) : (
+                <EmptyState
+                    icon="fa-images"
+                    title="Sua galeria está vazia"
+                    message="Adicione fotos de shows, ensaios ou material de divulgação para que os contratantes vejam seu trabalho."
+                />
+            )}
+        </div>
+    );
+};
+
+export default EditGalleryPage;
