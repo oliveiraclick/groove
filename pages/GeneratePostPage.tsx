@@ -16,8 +16,8 @@ const GeneratePostPage: React.FC = () => {
   const [generatedPost, setGeneratedPost] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  // FIX: Use `process.env.API_KEY` as per Gemini API guidelines and to resolve TypeScript error.
-  const apiKey = process.env.API_KEY;
+  // FIX: Use `import.meta.env.VITE_GEMINI_API_KEY` as per Vite guidelines.
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
 
   if (!apiKey) {
     return <ConfigurationWarning />;

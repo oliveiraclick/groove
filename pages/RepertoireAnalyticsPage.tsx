@@ -27,7 +27,7 @@ const RepertoireAnalyticsPage: React.FC = () => {
     const [selectedVenueId, setSelectedVenueId] = useState<string>('all');
     const [availableVenues, setAvailableVenues] = useState<VenueInfo[]>([]);
 
-    const apiKey = process.env.API_KEY;
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
 
     useEffect(() => {
         const calculateAnalytics = async () => {

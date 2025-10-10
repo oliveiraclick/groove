@@ -23,7 +23,7 @@ export interface FlaggedContent {
 export class ModerationService {
     
     static async checkMessageForViolations(content: string): Promise<{ violation: boolean; reason: string }> {
-        const apiKey = process.env.API_KEY;
+        const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
         if (!apiKey) {
              console.warn("Chave de API do Gemini não configurada. A moderação de chat por IA está desativada.");
              return { violation: false, reason: '' };

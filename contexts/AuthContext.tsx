@@ -48,7 +48,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const checkSession = async () => {
         const { data: { session } } = await supabase.auth.getSession();
         
-        const adminEmail = (process.env.VITE_ADMIN_EMAIL || '').toLowerCase();
+        const adminEmail = (import.meta.env.VITE_ADMIN_EMAIL || '').toLowerCase();
         const adminEmails = [adminEmail, 'denys@groovemusic.com.br'].filter(Boolean);
 
         if (session?.user) {
@@ -75,7 +75,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     
     const { data: authListener } = supabase.auth.onAuthStateChange(async (_event, session) => {
         setIsLoading(true);
-        const adminEmail = (process.env.VITE_ADMIN_EMAIL || '').toLowerCase();
+        const adminEmail = (import.meta.env.VITE_ADMIN_EMAIL || '').toLowerCase();
         const adminEmails = [adminEmail, 'denys@groovemusic.com.br'].filter(Boolean);
 
         if (session?.user) {

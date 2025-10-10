@@ -19,7 +19,7 @@ const SetlistBuilderPage: React.FC = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [generatedSetlist, setGeneratedSetlist] = useState<GeneratedSetlist | null>(null);
     
-    const apiKey = process.env.API_KEY;
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
 
     // FIX: Display warning if either Supabase or Gemini API key is missing, as both are needed.
     if (!apiKey || !isSupabaseConfigured) {
