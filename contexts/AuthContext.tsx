@@ -127,44 +127,63 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   
   // Signup function for artists
   const signup = async (name: string, email: string, pass: string, city: string, referrerId: string | null, phone: string): Promise<SignupResult> => {
+    // OPÇÃO 1: Usar trigger (recomendado) - passar todos os dados no metadata
     const { data, error } = await supabase.auth.signUp({
         email,
         password: pass,
         options: {
-            data: { user_type: 'artist' }
+          data: { 
+            user_type: 'artist',
+            name: name,
+            phone: phone,
+            city: city,
+            referred_by: referrerId
+          }
         }
     });
 
     if (error) {
-        return { success: false, error: error.message };
+      return { success: false, error: error.message };
     }
     
+    // Se você tiver configurado o trigger no banco de dados (create_trigger_for_new_user.sql),
+    // o perfil será criado automaticamente e você pode remover o código abaixo.
+    // Caso contrário, mantenha o código abaixo:
+    
     if (data.user) {
-        // Create a corresponding entry in the 'artists' table
-        const { error: profileError } = await supabase
-            .from('artists')
-            .insert({
-                id: data.user.id,
-                name: name,
-                email: email,
-                phone: phone,
-                city: city,
-                status: 'pending', // Artists start as pending approval
-                referred_by: referrerId, // Save the referrer ID
-                // Default empty values for other fields
-                genre: { primary: '', secondary: [] },
-                image_url: `https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2`, // Placeholder
-                bio: '',
-                socials: {},
-                profile_completeness: { is_complete: false, missing_fields: ['bio', 'imageUrl', 'youtubeVideoId', 'plans'] }
-            });
+        // Aguardar um pouco para o trigger executar
+        await new Promise(resolve => setTimeout(resolve, 1000));
         
-        if (profileError) {
-             // Attempt to clean up the auth user if profile creation fails
-            // This requires admin privileges, so it might fail silently in client-side code
-            // Best handled by a server-side function or by flagging the auth user for cleanup.
-            console.error("Failed to create artist profile:", profileError.message);
-            return { success: false, error: "Falha ao criar o perfil do artista. " + profileError.message };
+        // Verificar se o perfil foi criado pelo trigger
+        const { data: artistProfile } = await supabase
+            .from('artists')
+            .select('id')
+            .eq('id', data.user.id)
+            .single();
+        
+        // Se o perfil não foi criado pelo trigger, criar manualmente
+        if (!artistProfile) {
+            const { error: profileError } = await supabase
+                .from('artists')
+                .insert({
+                    id: data.user.id,
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    city: city,
+                    status: 'pending',
+                    referred_by: referrerId,
+                    genre: { primary: '', secondary: [] },
+                    image_url: `https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2`,
+                    bio: '',
+                    socials: {},
+                    profile_completeness: { is_complete: false, missing_fields: ['bio', 'imageUrl', 'youtubeVideoId', 'plans'] }
+                });
+            
+            if (profileError) {
+                console.error("Failed to create artist profile:", profileError.message);
+                return { success: false, error: "Falha ao criar o perfil do artista. " + profileError.message };
+            }
         }
     }
     
